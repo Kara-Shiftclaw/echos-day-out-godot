@@ -17,7 +17,7 @@ const HEAD_Y_VEL := -20. * 8.
 @onready var player_raycast: RayCast2D = $Flip/RayCast2D
 
 func _physics_process(delta: float) -> void:
-	if $EnemyManager.health <= 0 and $Head.velocity != Vector2.ZERO:
+	if $EnemyManager.health <= 0 and $AnimationPlayer.current_animation == "head_spin":
 		$Head.velocity.y += Echo.GRAVITY * delta
 		$Head.move_and_slide()
 		if $Head.is_on_floor():

@@ -33,6 +33,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y += Echo.GRAVITY * delta
 		move_and_slide()
 		if is_on_floor() and (is_on_wall() or Util.off_screen_in_direction(facing_right, $Left, $Right)):
+			self.facing_right = !facing_right
 			$AnimationPlayer.play("cower")
 
 
