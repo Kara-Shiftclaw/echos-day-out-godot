@@ -119,7 +119,8 @@ func should_be_immobile() -> bool:
 	return weight > 1
 
 func on_damaged() -> void:
-	if !should_be_immobile():
+	if !should_be_immobile() and !is_angry:
+		$Attacked.play()
 		self.is_angry = true
 
 func reload_alive() -> void:

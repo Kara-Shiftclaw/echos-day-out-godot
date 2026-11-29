@@ -238,7 +238,7 @@ position = Vector2(24, 95)
 texture = ExtResource("3_lqiw1")
 hframes = 9
 region_enabled = true
-region_rect = Rect2(0, 0, 198, 20)
+region_rect = Rect2(0, 0, 216, 20)
 
 [node name="Bell" type="AudioStreamPlayer" parent="." unique_id=520766235]
 stream = ExtResource("4_lqiw1")

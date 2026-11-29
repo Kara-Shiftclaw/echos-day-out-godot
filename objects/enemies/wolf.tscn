@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://dlc7sag5j6vek" path="res://assets/damage_flash_shader.tres" id="2_phjy0"]
 [ext_resource type="PackedScene" uid="uid://braxpij1yhwqj" path="res://objects/enemies/floor_detector.tscn" id="4_vnh00"]
 [ext_resource type="Script" uid="uid://cd06ykx2xlfww" path="res://common/damage.gd" id="5_bbpno"]
+[ext_resource type="AudioStream" uid="uid://dgp8lym8o2wlv" path="res://assets/sfx/notice.wav" id="7_dugdr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvsg1"]
 size = Vector2(10, 10)
@@ -303,6 +304,20 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [5, 6, 7, 8, 7, 6, 7, 8, 7, 9, 10, 9, 10, 9]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"notice_sound"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_dugdr"]
@@ -633,6 +648,14 @@ hit_from_inside = true
 [node name="Damage" type="Node" parent="." unique_id=1687173635]
 script = ExtResource("5_bbpno")
 active = false
+
+[node name="Notice" type="AudioStreamPlayer" parent="." unique_id=959082155]
+stream = ExtResource("7_dugdr")
+bus = &"Sfx"
+
+[node name="NoticeTimeout" type="Timer" parent="." unique_id=1202819623]
+wait_time = 0.5
+one_shot = true
 
 [connection signal="chunk_entered" from="EnemyManager" to="." method="reload"]
 [connection signal="die" from="EnemyManager" to="." method="die"]

@@ -1,10 +1,11 @@
-[gd_scene load_steps=26 format=3 uid="uid://whn2qdsyfdyv"]
+[gd_scene format=3 uid="uid://whn2qdsyfdyv"]
 
 [ext_resource type="Texture2D" uid="uid://dhpt68546d4mg" path="res://assets/gfx/beeorb.png" id="1_dsn3c"]
 [ext_resource type="Script" uid="uid://cljrbhpxe44lq" path="res://objects/enemies/scripts/beeorb.gd" id="1_oc2e8"]
 [ext_resource type="Material" uid="uid://dlc7sag5j6vek" path="res://assets/damage_flash_shader.tres" id="2_tyspl"]
 [ext_resource type="PackedScene" uid="uid://dbye3c0x71u8s" path="res://objects/enemies/enemy_manager.tscn" id="3_cxcfd"]
 [ext_resource type="PackedScene" uid="uid://bnxdma4shea4x" path="res://common/damage.tscn" id="4_fucek"]
+[ext_resource type="AudioStream" uid="uid://dgp8lym8o2wlv" path="res://assets/sfx/notice.wav" id="6_n5ren"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oc2e8"]
 size = Vector2(9, 7)
@@ -545,45 +546,48 @@ _data = {
 &"idle_5": SubResource("Animation_qp81x")
 }
 
-[node name="Beeorb" type="CharacterBody2D" groups=["Bees"]]
+[node name="Beeorb" type="CharacterBody2D" unique_id=1914976636 groups=["Bees"]]
 collision_layer = 4
 script = ExtResource("1_oc2e8")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=100351054]
 material = ExtResource("2_tyspl")
 position = Vector2(0, -4)
 texture = ExtResource("1_dsn3c")
 hframes = 14
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=633007810]
 position = Vector2(-0.5, -0.5)
 shape = SubResource("RectangleShape2D_oc2e8")
 
-[node name="EnemyManager" parent="." node_paths=PackedStringArray("animation_player", "shader_nodes") instance=ExtResource("3_cxcfd")]
+[node name="EnemyManager" parent="." unique_id=1613120489 node_paths=PackedStringArray("animation_player", "shader_nodes") instance=ExtResource("3_cxcfd")]
 max_health = 8
 energy_on_death = 0
 journal_entry = "beeorb"
 animation_player = NodePath("../AnimationPlayer")
 shader_nodes = [NodePath("../Sprite2D")]
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=602599760]
 position = Vector2(0, 0.5)
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=457483505]
 position = Vector2(-0.5, -1)
 shape = SubResource("RectangleShape2D_oc2e8")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_a2g1f")
-}
-autoplay = "idle_0"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1027254683]
+libraries/ = SubResource("AnimationLibrary_a2g1f")
+autoplay = &"idle_0"
 
-[node name="Damage" parent="." instance=ExtResource("4_fucek")]
+[node name="Damage" parent="." unique_id=537813100 instance=ExtResource("4_fucek")]
 damage = 3
 active = false
+
+[node name="Attacked" type="AudioStreamPlayer" parent="." unique_id=827663149]
+stream = ExtResource("6_n5ren")
+pitch_scale = 0.9
+bus = &"Sfx"
 
 [connection signal="chunk_entered_alive" from="EnemyManager" to="." method="reload_alive"]
 [connection signal="chunk_left" from="EnemyManager" to="." method="hide"]

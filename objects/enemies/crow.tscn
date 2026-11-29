@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cd06ykx2xlfww" path="res://common/damage.gd" id="3_drxk4"]
 [ext_resource type="AudioStream" uid="uid://cj5ql5x35behu" path="res://assets/sfx/shoot.wav" id="6_mpe76"]
 [ext_resource type="AudioStream" uid="uid://cnd5dgyvlt8l0" path="res://assets/sfx/spin.wav" id="7_tyq6a"]
+[ext_resource type="AudioStream" uid="uid://bvbvurdmsbb76" path="res://assets/sfx/spore_shake.wav" id="8_40url"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1u4n3"]
 size = Vector2(8, 15)
@@ -56,6 +57,18 @@ tracks/3/path = NodePath("Spin:playing")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShowKnife:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -257,6 +270,18 @@ tracks/3/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShowKnife:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_o27xy"]
 resource_name = "shoot_delay"
@@ -365,6 +390,10 @@ bus = &"Sfx"
 [node name="Spin" type="AudioStreamPlayer" parent="." unique_id=814344088]
 stream = ExtResource("7_tyq6a")
 volume_db = 3.0
+bus = &"Sfx"
+
+[node name="ShowKnife" type="AudioStreamPlayer" parent="." unique_id=127690907]
+stream = ExtResource("8_40url")
 bus = &"Sfx"
 
 [connection signal="chunk_entered" from="EnemyManager" to="." method="reload"]

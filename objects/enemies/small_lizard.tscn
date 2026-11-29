@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://ceulcb140bilo"]
+[gd_scene format=3 uid="uid://ceulcb140bilo"]
 
 [ext_resource type="Texture2D" uid="uid://bbev4rtqsbajb" path="res://assets/gfx/small_lizard.png" id="1_073ar"]
 [ext_resource type="Script" uid="uid://c378hiat12syk" path="res://objects/enemies/scripts/small_lizard.gd" id="1_oduni"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bnxdma4shea4x" path="res://common/damage.tscn" id="5_6n11f"]
 [ext_resource type="Texture2D" uid="uid://dqq3mks1oxl0o" path="res://assets/gfx/small_lizard_punch.png" id="7_557x6"]
 [ext_resource type="AudioStream" uid="uid://qwddepvs2si8" path="res://assets/sfx/fireball_shoot.mp3" id="9_quxnm"]
+[ext_resource type="AudioStream" uid="uid://dtrp8ddb248ed" path="res://assets/sfx/bell.wav" id="10_6puri"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_073ar"]
 size = Vector2(10, 15)
@@ -249,6 +250,18 @@ tracks/11/path = NodePath("FireDash:playing")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Notice:playing")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -674,6 +687,18 @@ tracks/3/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Notice:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_6n11f"]
 resource_name = "walk"
@@ -820,91 +845,93 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6n11f"]
 size = Vector2(16, 4)
 
-[node name="SmallLizard" type="CharacterBody2D"]
+[node name="SmallLizard" type="CharacterBody2D" unique_id=809803268]
 collision_layer = 4
 script = ExtResource("1_oduni")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=284069650]
 position = Vector2(0, -7.5)
 shape = SubResource("RectangleShape2D_073ar")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=278552045]
 material = ExtResource("2_quxnm")
 position = Vector2(0, -10)
 texture = ExtResource("1_073ar")
 hframes = 17
 
-[node name="Fire" type="Sprite2D" parent="."]
+[node name="Fire" type="Sprite2D" parent="." unique_id=814743982]
 show_behind_parent = true
 position = Vector2(0, -11)
 texture = ExtResource("3_557x6")
 offset = Vector2(2, -1)
 hframes = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Fire"]
-libraries = {
-&"": SubResource("AnimationLibrary_6puri")
-}
-autoplay = "move"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fire" unique_id=1525766024]
+libraries/ = SubResource("AnimationLibrary_6puri")
+autoplay = &"move"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_upc08")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1298485356]
+libraries/ = SubResource("AnimationLibrary_upc08")
 
-[node name="PlayerSight" type="RayCast2D" parent="."]
+[node name="PlayerSight" type="RayCast2D" parent="." unique_id=1152581093]
 position = Vector2(0, -9)
 target_position = Vector2(0, 0)
 collision_mask = 3
 hit_from_inside = true
 
-[node name="EnemyManager" parent="." node_paths=PackedStringArray("animation_player", "shader_nodes") instance=ExtResource("3_upc08")]
+[node name="EnemyManager" parent="." unique_id=1940248626 node_paths=PackedStringArray("animation_player", "shader_nodes") instance=ExtResource("3_upc08")]
 max_health = 16
 journal_entry = "small_lizard"
 animation_player = NodePath("../AnimationPlayer")
 parent_save_properties = Array[String](["position", "facing_right"])
 shader_nodes = [NodePath("../Sprite2D")]
 
-[node name="Left" parent="." instance=ExtResource("4_uffpp")]
+[node name="Left" parent="." unique_id=296074090 instance=ExtResource("4_uffpp")]
 position = Vector2(-5, 0)
 
-[node name="Right" parent="." instance=ExtResource("4_uffpp")]
+[node name="Right" parent="." unique_id=972813671 instance=ExtResource("4_uffpp")]
 position = Vector2(5, 0)
 
-[node name="FireDashCooldown" type="Timer" parent="."]
+[node name="FireDashCooldown" type="Timer" parent="." unique_id=72479036]
 wait_time = 0.6
 one_shot = true
 
-[node name="FirePunch" type="Area2D" parent="."]
+[node name="FirePunch" type="Area2D" parent="." unique_id=330263862]
 visible = false
 position = Vector2(0, -8)
 collision_layer = 4
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FirePunch"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FirePunch" unique_id=408607186]
 position = Vector2(-8, 0)
 shape = SubResource("RectangleShape2D_6n11f")
 disabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="FirePunch"]
+[node name="Sprite2D" type="Sprite2D" parent="FirePunch" unique_id=722742217]
 position = Vector2(-10, 0)
 texture = ExtResource("7_557x6")
 hframes = 4
 
-[node name="Damage" parent="FirePunch" instance=ExtResource("5_6n11f")]
+[node name="Damage" parent="FirePunch" unique_id=1644151871 instance=ExtResource("5_6n11f")]
 damage = 5
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=173276163]
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1212086273]
 position = Vector2(0, -7.5)
 shape = SubResource("RectangleShape2D_073ar")
 
-[node name="FireDash" type="AudioStreamPlayer" parent="."]
+[node name="FireDash" type="AudioStreamPlayer" parent="." unique_id=1725381594]
 stream = ExtResource("9_quxnm")
 pitch_scale = 0.9
+bus = &"Sfx"
+
+[node name="Notice" type="AudioStreamPlayer" parent="." unique_id=794356978]
+stream = ExtResource("10_6puri")
+volume_db = -4.0
+pitch_scale = 3.0
 bus = &"Sfx"
 
 [connection signal="chunk_entered_alive" from="EnemyManager" to="AnimationPlayer" method="play" binds= [&"RESET"]]

@@ -1,7 +1,8 @@
-[gd_scene load_steps=13 format=3 uid="uid://cwott315gnpcj"]
+[gd_scene format=3 uid="uid://cwott315gnpcj"]
 
 [ext_resource type="Script" uid="uid://ddhk3y6wcbtdt" path="res://objects/enemies/scripts/snail.gd" id="1_24e1d"]
 [ext_resource type="Texture2D" uid="uid://b7qxo2ent3u3q" path="res://assets/gfx/snail.png" id="1_jj0u2"]
+[ext_resource type="AudioStream" uid="uid://cfrfi6xnpivcq" path="res://assets/sfx/air_burst.wav" id="3_xgh5w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24e1d"]
 size = Vector2(10, 10)
@@ -182,6 +183,18 @@ tracks/13/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Slide:playing")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_24e1d"]
 resource_name = "move"
@@ -273,6 +286,18 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Slide:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_k2n1m"]
@@ -534,23 +559,23 @@ _data = {
 &"turn_rl": SubResource("Animation_7ihps")
 }
 
-[node name="Snail" type="Node2D"]
+[node name="Snail" type="Node2D" unique_id=1797712732]
 script = ExtResource("1_24e1d")
 
-[node name="Shell" type="AnimatableBody2D" parent="."]
+[node name="Shell" type="AnimatableBody2D" parent="." unique_id=799804213]
 position = Vector2(0, -5)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Shell"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shell" unique_id=1941198825]
 shape = SubResource("RectangleShape2D_24e1d")
 
-[node name="Sprite2D" type="Sprite2D" parent="Shell"]
+[node name="Sprite2D" type="Sprite2D" parent="Shell" unique_id=1948244829]
 texture = ExtResource("1_jj0u2")
 offset = Vector2(0.5, 0)
 vframes = 2
 region_enabled = true
 region_rect = Rect2(8, 0, 11, 20)
 
-[node name="Body" type="Sprite2D" parent="Shell"]
+[node name="Body" type="Sprite2D" parent="Shell" unique_id=1375913487]
 position = Vector2(-5, 4)
 scale = Vector2(1e-05, 1)
 texture = ExtResource("1_jj0u2")
@@ -558,22 +583,22 @@ offset = Vector2(0, -0.5)
 region_enabled = true
 region_rect = Rect2(0, 18, 8, 3)
 
-[node name="PlayerRiding" type="Area2D" parent="Shell"]
+[node name="PlayerRiding" type="Area2D" parent="Shell" unique_id=1278474481]
 position = Vector2(0, -7)
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Shell/PlayerRiding"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shell/PlayerRiding" unique_id=2059662684]
 shape = SubResource("RectangleShape2D_k2n1m")
 
-[node name="Head" type="CharacterBody2D" parent="."]
+[node name="Head" type="CharacterBody2D" parent="." unique_id=450593205]
 collision_layer = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Head"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Head" unique_id=120999294]
 position = Vector2(-8.5, -3)
 shape = SubResource("RectangleShape2D_xgh5w")
 
-[node name="Sprite2D" type="Sprite2D" parent="Head"]
+[node name="Sprite2D" type="Sprite2D" parent="Head" unique_id=1144423094]
 position = Vector2(-8, -3)
 texture = ExtResource("1_jj0u2")
 vframes = 3
@@ -581,7 +606,7 @@ frame = 2
 region_enabled = true
 region_rect = Rect2(0, 0, 8, 18)
 
-[node name="Antennae" type="Sprite2D" parent="Head/Sprite2D"]
+[node name="Antennae" type="Sprite2D" parent="Head/Sprite2D" unique_id=579166414]
 position = Vector2(0, -4)
 texture = ExtResource("1_jj0u2")
 offset = Vector2(-0.5, 0)
@@ -589,22 +614,26 @@ hframes = 2
 region_enabled = true
 region_rect = Rect2(0, 21, 10, 2)
 
-[node name="RayCast2D" type="RayCast2D" parent="Head"]
+[node name="RayCast2D" type="RayCast2D" parent="Head" unique_id=457078655]
 position = Vector2(-12, -3)
 target_position = Vector2(-1, 0)
 
-[node name="RayCast2D2" type="RayCast2D" parent="Head"]
+[node name="RayCast2D2" type="RayCast2D" parent="Head" unique_id=711639931]
 position = Vector2(-12, -1)
 target_position = Vector2(0, 2)
 collision_mask = 17
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2092978081]
 callback_mode_process = 0
-libraries = {
-&"": SubResource("AnimationLibrary_7ihps")
-}
+libraries/ = SubResource("AnimationLibrary_7ihps")
 next/turn_lr = &"move"
 next/turn_rl = &"move"
+
+[node name="Slide" type="AudioStreamPlayer" parent="." unique_id=975423665]
+stream = ExtResource("3_xgh5w")
+volume_db = 2.0
+pitch_scale = 0.7
+bus = &"Sfx"
 
 [connection signal="area_entered" from="Shell/PlayerRiding" to="." method="riding_enter"]
 [connection signal="area_exited" from="Shell/PlayerRiding" to="." method="riding_exit"]

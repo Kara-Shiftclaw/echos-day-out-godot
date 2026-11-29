@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://dfant42y7xule"]
+[gd_scene format=3 uid="uid://dfant42y7xule"]
 
 [ext_resource type="Script" uid="uid://cqpvtt7io8xdu" path="res://objects/enemies/scripts/big_lizard.gd" id="1_srimy"]
 [ext_resource type="Texture2D" uid="uid://b14x5inpm4u3o" path="res://assets/gfx/big_lizard.png" id="1_wvsw1"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dbye3c0x71u8s" path="res://objects/enemies/enemy_manager.tscn" id="4_jch6p"]
 [ext_resource type="PackedScene" uid="uid://braxpij1yhwqj" path="res://objects/enemies/floor_detector.tscn" id="6_xtwa4"]
 [ext_resource type="AudioStream" uid="uid://qwddepvs2si8" path="res://assets/sfx/fireball_shoot.mp3" id="8_7ytmk"]
+[ext_resource type="AudioStream" uid="uid://bvbvurdmsbb76" path="res://assets/sfx/spore_shake.wav" id="9_7ytmk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wvsw1"]
 size = Vector2(12, 14)
@@ -214,6 +215,18 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("JumpNoise:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_dutme"]
@@ -526,6 +539,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("JumpNoise:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_xpdtg"]
 resource_name = "land"
@@ -724,38 +749,34 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jch6p"]
 size = Vector2(8, 8)
 
-[node name="BigLizard" type="CharacterBody2D"]
+[node name="BigLizard" type="CharacterBody2D" unique_id=811667379]
 collision_layer = 4
 script = ExtResource("1_srimy")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2144857643]
 material = ExtResource("2_rw3hc")
 texture = ExtResource("1_wvsw1")
 offset = Vector2(0, 0.5)
 hframes = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1070409520]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_wvsw1")
 
-[node name="Fire" type="Sprite2D" parent="."]
+[node name="Fire" type="Sprite2D" parent="." unique_id=1030768806]
 show_behind_parent = true
 texture = ExtResource("2_csd0v")
 offset = Vector2(5, 0)
 hframes = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Fire"]
-libraries = {
-&"": SubResource("AnimationLibrary_6puri")
-}
-autoplay = "move"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fire" unique_id=1171531065]
+libraries/ = SubResource("AnimationLibrary_6puri")
+autoplay = &"move"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_xtwa4")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1143491671]
+libraries/ = SubResource("AnimationLibrary_xtwa4")
 
-[node name="EnemyManager" parent="." node_paths=PackedStringArray("shader_nodes") instance=ExtResource("4_jch6p")]
+[node name="EnemyManager" parent="." unique_id=1235282403 node_paths=PackedStringArray("shader_nodes") instance=ExtResource("4_jch6p")]
 max_health = 26
 energy_per_damage = 0.167
 energy_on_death = 4
@@ -763,42 +784,46 @@ journal_entry = "big_lizard"
 parent_save_properties = Array[String](["position", "jumping", "velocity", "facing_right"])
 shader_nodes = [NodePath("../Sprite2D")]
 
-[node name="Damage" parent="." instance=ExtResource("3_srimy")]
+[node name="Damage" parent="." unique_id=1644411774 instance=ExtResource("3_srimy")]
 damage = 2
 active = false
 
-[node name="BelowEcho" type="RayCast2D" parent="."]
+[node name="BelowEcho" type="RayCast2D" parent="." unique_id=1688150]
 target_position = Vector2(0, 128)
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=65636261]
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=613816010]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_wvsw1")
 
-[node name="FirePunch" type="StaticBody2D" parent="."]
+[node name="FirePunch" type="StaticBody2D" parent="." unique_id=1437187439]
 collision_layer = 4
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FirePunch"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FirePunch" unique_id=1271972158]
 position = Vector2(-11, 1)
 shape = SubResource("RectangleShape2D_jch6p")
 disabled = true
 
-[node name="Damage" parent="FirePunch" instance=ExtResource("3_srimy")]
+[node name="Damage" parent="FirePunch" unique_id=1709309797 instance=ExtResource("3_srimy")]
 damage = 5
 
-[node name="Left" parent="." instance=ExtResource("6_xtwa4")]
+[node name="Left" parent="." unique_id=768345961 instance=ExtResource("6_xtwa4")]
 position = Vector2(-6, 9)
 
-[node name="Right" parent="." instance=ExtResource("6_xtwa4")]
+[node name="Right" parent="." unique_id=48523068 instance=ExtResource("6_xtwa4")]
 position = Vector2(6, 9)
 
-[node name="FireDash" type="AudioStreamPlayer" parent="."]
+[node name="FireDash" type="AudioStreamPlayer" parent="." unique_id=183774119]
 stream = ExtResource("8_7ytmk")
 pitch_scale = 1.1
+bus = &"Sfx"
+
+[node name="JumpNoise" type="AudioStreamPlayer" parent="." unique_id=2041262729]
+stream = ExtResource("9_7ytmk")
 bus = &"Sfx"
 
 [connection signal="chunk_entered_alive" from="EnemyManager" to="." method="living_reload"]

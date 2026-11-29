@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cd06ykx2xlfww" path="res://common/damage.gd" id="4_gcmpe"]
 [ext_resource type="AudioStream" uid="uid://njfwp10gm718" path="res://assets/sfx/whistle.wav" id="5_7y21p"]
 [ext_resource type="PackedScene" uid="uid://dbye3c0x71u8s" path="res://objects/enemies/enemy_manager.tscn" id="6_7y21p"]
+[ext_resource type="AudioStream" uid="uid://dgp8lym8o2wlv" path="res://assets/sfx/notice.wav" id="7_aptq8"]
 [ext_resource type="PackedScene" uid="uid://braxpij1yhwqj" path="res://objects/enemies/floor_detector.tscn" id="7_if86v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_07dck"]
@@ -76,6 +77,18 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Notice:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_esuov"]
@@ -161,6 +174,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Notice:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_if86v"]
@@ -343,6 +368,10 @@ bus = &"Sfx"
 
 [node name="Whistle" type="AudioStreamPlayer" parent="." unique_id=2049952942]
 stream = ExtResource("5_7y21p")
+bus = &"Sfx"
+
+[node name="Notice" type="AudioStreamPlayer" parent="." unique_id=335004133]
+stream = ExtResource("7_aptq8")
 bus = &"Sfx"
 
 [node name="EnemyManager" parent="." unique_id=376759477 instance=ExtResource("6_7y21p")]

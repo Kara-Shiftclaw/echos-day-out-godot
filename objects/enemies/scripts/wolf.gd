@@ -98,5 +98,10 @@ func reload() -> void:
 	else:
 		hide()
 
+func notice_sound() -> void:
+	if $NoticeTimeout.is_stopped():
+		$Notice.play()
+		$NoticeTimeout.start()
+
 func arena_start() -> void:
 	$AnimationPlayer.play("arena_start")

@@ -1,11 +1,13 @@
-[gd_scene load_steps=17 format=3 uid="uid://dfvqgvsjhvoa8"]
+[gd_scene format=3 uid="uid://dfvqgvsjhvoa8"]
 
 [ext_resource type="Script" uid="uid://bnogg71quwr5u" path="res://oneoff/cutscenes/scripts/meet_mongoose.gd" id="1_t7e5t"]
 [ext_resource type="PackedScene" uid="uid://bdkeka5ulrpns" path="res://menu/cutscene_bars.tscn" id="2_cywe0"]
 [ext_resource type="Texture2D" uid="uid://dyd4386e80teo" path="res://assets/gfx/mongoose_cutscene.png" id="3_2gt5l"]
 [ext_resource type="PackedScene" uid="uid://bahtjtxfsb283" path="res://menu/dialogue/model/text_tree.tscn" id="4_7vujl"]
 [ext_resource type="PackedScene" uid="uid://m8ek7va3jerp" path="res://menu/dialogue/model/standard_text_box.tscn" id="5_gegxn"]
+[ext_resource type="AudioStream" uid="uid://bttpjvc2g8aui" path="res://assets/sfx/death_exp_1.wav" id="7_eouol"]
 [ext_resource type="Theme" uid="uid://dpdcai43puqjs" path="res://assets/theme.tres" id="7_punyr"]
+[ext_resource type="AudioStream" uid="uid://bvbvurdmsbb76" path="res://assets/sfx/spore_shake.wav" id="8_t5rqf"]
 
 [sub_resource type="Animation" id="Animation_thj2l"]
 length = 0.001
@@ -32,6 +34,30 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CrownPut:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Notice:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_2gt5l"]
@@ -94,6 +120,18 @@ tracks/2/keys = {
 "method": &"emit_next"
 }]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Notice:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_r4rnf"]
 resource_name = "mongoose_put_crown"
@@ -136,6 +174,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(),
 "update": 1,
 "values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CrownPut:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_7vujl"]
@@ -188,35 +238,6 @@ _data = {
 &"mongoose_notice": SubResource("Animation_gegxn"),
 &"mongoose_put_crown": SubResource("Animation_r4rnf"),
 &"mongoose_repeat_notice": SubResource("Animation_7vujl")
-}
-
-[sub_resource type="Animation" id="Animation_punyr"]
-resource_name = "show"
-length = 0.4
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(-100, 128), Vector2(-100, 128), Vector2(4, 128)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_eouol"]
@@ -275,6 +296,35 @@ tracks/1/keys = {
 "values": [true, false]
 }
 
+[sub_resource type="Animation" id="Animation_punyr"]
+resource_name = "show"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-100, 128), Vector2(-100, 128), Vector2(4, 128)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1lhtx"]
 _data = {
 &"RESET": SubResource("Animation_eouol"),
@@ -282,63 +332,66 @@ _data = {
 &"show": SubResource("Animation_punyr")
 }
 
-[node name="MeetMongoose" type="Node2D"]
+[node name="MeetMongoose" type="Node2D" unique_id=1078471591]
 process_mode = 3
 script = ExtResource("1_t7e5t")
 
-[node name="CutsceneBars" parent="." instance=ExtResource("2_cywe0")]
-anchors_preset = 0
+[node name="CutsceneBars" parent="." unique_id=215879169 instance=ExtResource("2_cywe0")]
 grow_horizontal = 1
 grow_vertical = 1
 
-[node name="Mongoose" type="Sprite2D" parent="."]
+[node name="Mongoose" type="Sprite2D" parent="." unique_id=630348790]
 position = Vector2(24, 92)
 texture = ExtResource("3_2gt5l")
 hframes = 9
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_7vujl")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=524396071]
+libraries/ = SubResource("AnimationLibrary_7vujl")
 
-[node name="RepeatNoticeDelay" type="Timer" parent="."]
+[node name="RepeatNoticeDelay" type="Timer" parent="." unique_id=426618022]
 wait_time = 0.8
 one_shot = true
 
-[node name="NoticeDelay" type="Timer" parent="."]
+[node name="NoticeDelay" type="Timer" parent="." unique_id=1535883276]
 wait_time = 0.4
 one_shot = true
 
-[node name="Monologue" parent="." instance=ExtResource("4_7vujl")]
+[node name="Monologue" parent="." unique_id=1257830992 instance=ExtResource("4_7vujl")]
 
-[node name="StandardTextBox" parent="Monologue" instance=ExtResource("5_gegxn")]
+[node name="StandardTextBox" parent="Monologue" unique_id=1328134314 instance=ExtResource("5_gegxn")]
 text = "EDGAR_PRE_FIGHT_1"
 
-[node name="StandardTextBox2" parent="Monologue" instance=ExtResource("5_gegxn")]
+[node name="StandardTextBox2" parent="Monologue" unique_id=1331072679 instance=ExtResource("5_gegxn")]
 text = "EDGAR_PRE_FIGHT_2"
 
-[node name="StandardTextBox3" parent="Monologue" instance=ExtResource("5_gegxn")]
+[node name="StandardTextBox3" parent="Monologue" unique_id=2118517065 instance=ExtResource("5_gegxn")]
 text = "EDGAR_PRE_FIGHT_3"
 
-[node name="StandardTextBox4" parent="Monologue" instance=ExtResource("5_gegxn")]
+[node name="StandardTextBox4" parent="Monologue" unique_id=50491576 instance=ExtResource("5_gegxn")]
 text = "EDGAR_PRE_FIGHT_4"
 
-[node name="EdgarName" type="Node2D" parent="."]
+[node name="EdgarName" type="Node2D" parent="." unique_id=63046883]
 visible = false
 z_index = 91
 position = Vector2(-100, 128)
 
-[node name="Label" type="Label" parent="EdgarName"]
+[node name="Label" type="Label" parent="EdgarName" unique_id=2140384025]
 offset_top = -14.0
 offset_right = 100.0
 offset_bottom = 9.0
 theme = ExtResource("7_punyr")
 text = "EDGAR_TITLE"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="EdgarName"]
-libraries = {
-&"": SubResource("AnimationLibrary_1lhtx")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="EdgarName" unique_id=2091078182]
+libraries/ = SubResource("AnimationLibrary_1lhtx")
+
+[node name="Notice" type="AudioStreamPlayer" parent="." unique_id=2073298943]
+stream = ExtResource("7_eouol")
+bus = &"Sfx"
+
+[node name="CrownPut" type="AudioStreamPlayer" parent="." unique_id=440896141]
+stream = ExtResource("8_t5rqf")
+bus = &"Sfx"
 
 [connection signal="timeout" from="RepeatNoticeDelay" to="AnimationPlayer" method="play" binds= [&"mongoose_repeat_notice"]]
 [connection signal="timeout" from="NoticeDelay" to="Monologue" method="render"]

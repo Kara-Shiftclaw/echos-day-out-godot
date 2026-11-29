@@ -77,6 +77,7 @@ tile_map_data = PackedByteArray("AAABAA0AAQABAAQAAAACAA0AAQABAAQAAAADAA0AAQABAAQ
 tile_set = ExtResource("1_lffue")
 
 [node name="SavePoint" parent="." unique_id=2013061020 instance=ExtResource("2_585s4")]
+process_mode = 3
 position = Vector2(71, 95)
 
 [node name="SavePoint2" parent="." unique_id=771879062 instance=ExtResource("2_585s4")]
