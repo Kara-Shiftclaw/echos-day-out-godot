@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://bw7x7ostkv34m"]
+
+[ext_resource type="Texture2D" uid="uid://cxv4h427gupf3" path="res://assets/gfx/compound/orange_catseye/orange_catseye_fatcat.png" id="1_bgifx"]
+[ext_resource type="Texture2D" uid="uid://5qaaqv80byx8" path="res://assets/gfx/compound/orange_catseye/furniture.png" id="1_nw6ds"]
+[ext_resource type="PackedScene" uid="uid://cl77glyl0yump" path="res://common/npc_arrow.tscn" id="2_nw6ds"]
+[ext_resource type="PackedScene" uid="uid://bajqcfaf6p533" path="res://objects/enemies/splicer.tscn" id="4_epu0h"]
+[ext_resource type="PackedScene" uid="uid://db3eeohmu8tk0" path="res://common/flicker.tscn" id="5_y8afq"]
+[ext_resource type="Texture2D" uid="uid://dkjcx4ywe2av7" path="res://assets/gfx/compound/orange_catseye/catseye.png" id="6_xojg2"]
+[ext_resource type="PackedScene" uid="uid://3jpuhtpuk4j4" path="res://menu/dialogue/view/text_script_base.tscn" id="7_xojg2"]
+[ext_resource type="Script" uid="uid://uy4ukc2b86e" path="res://menu/dialogue/view/scripts/_txt_orange_catseye.gd" id="8_h2ne1"]
+[ext_resource type="AudioStream" uid="uid://pxe2tnsjyihx" path="res://assets/sfx/enemy_hit.wav" id="9_dfa6w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xl52f"]
+size = Vector2(15, 2)
+
+[sub_resource type="Animation" id="Animation_8uc16"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Snap:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_vppjy"]
+resource_name = "kick_back"
+length = 2.5000000000000004
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.1, 1.7, 1.9000001, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1, 2, 1]
+}
+
+[sub_resource type="Animation" id="Animation_dfa6w"]
+resource_name = "look"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+
+[sub_resource type="Animation" id="Animation_okixd"]
+resource_name = "point"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Snap:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_sv35q"]
+resource_name = "point_kick_back"
+length = 2.5000000000000004
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.1, 1.7, 1.9000001, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [5, 6, 5, 6, 7, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_okixd"]
+_data = {
+&"RESET": SubResource("Animation_8uc16"),
+&"kick_back": SubResource("Animation_vppjy"),
+&"look": SubResource("Animation_dfa6w"),
+&"point": SubResource("Animation_okixd"),
+&"point_kick_back": SubResource("Animation_sv35q")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebcf1"]
+size = Vector2(6, 6)
+
+[sub_resource type="Animation" id="Animation_h2ne1"]
+resource_name = "bob"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 1), Vector2(0, 0), Vector2(0, -1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dfa6w"]
+_data = {
+&"bob": SubResource("Animation_h2ne1")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vesx0"]
+size = Vector2(8, 24)
+
+[node name="OrangeCatseye" type="Node2D" unique_id=456770563]
+
+[node name="Table" type="Sprite2D" parent="." unique_id=1294531099]
+position = Vector2(28, -21)
+texture = ExtResource("1_nw6ds")
+
+[node name="PlanArea" type="Area2D" parent="Table" unique_id=420036131]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/PlanArea" unique_id=1375481136]
+position = Vector2(2.5, 20)
+shape = SubResource("RectangleShape2D_xl52f")
+
+[node name="NpcArrow" parent="Table" unique_id=697851753 node_paths=PackedStringArray("activation_area") instance=ExtResource("2_nw6ds")]
+position = Vector2(2, -4)
+activation_area = NodePath("../PlanArea")
+
+[node name="Cat" type="Sprite2D" parent="." unique_id=1434401052]
+position = Vector2(0, -12)
+texture = ExtResource("1_bgifx")
+hframes = 8
+
+[node name="Area2D" type="Area2D" parent="Cat" unique_id=257477680]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Cat/Area2D" unique_id=771745010]
+polygon = PackedVector2Array(-34, 4, -12, 4, -12, 12, 9, 12, 9, 9, -10, 9, -10, 2, -34, 2)
+
+[node name="NpcArrow" parent="Cat" unique_id=1028629951 node_paths=PackedStringArray("activation_area") instance=ExtResource("2_nw6ds")]
+position = Vector2(2, -18)
+activation_area = NodePath("../Area2D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cat" unique_id=600632923]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_okixd")
+autoplay = &"kick_back"
+next/point = &"point_kick_back"
+
+[node name="Splicer" parent="." unique_id=1230824371 instance=ExtResource("4_epu0h")]
+position = Vector2(41, 0)
+
+[node name="OrangeCatseye" type="Area2D" parent="." unique_id=354180708]
+position = Vector2(40, -28)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Flicker" parent="OrangeCatseye" unique_id=716998690 instance=ExtResource("5_y8afq")]
+
+[node name="Sprite2D" type="Sprite2D" parent="OrangeCatseye" unique_id=82073532]
+texture = ExtResource("6_xojg2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OrangeCatseye" unique_id=2010846036]
+shape = SubResource("RectangleShape2D_ebcf1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="OrangeCatseye" unique_id=1115808217]
+libraries/ = SubResource("AnimationLibrary_dfa6w")
+autoplay = &"bob"
+
+[node name="EntranceArea" type="Area2D" parent="." unique_id=1824221595]
+position = Vector2(-42, -52)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceArea" unique_id=654923023]
+shape = SubResource("RectangleShape2D_vesx0")
+
+[node name="MasterText" parent="." unique_id=868324803 node_paths=PackedStringArray("entrance_area", "cat_anim", "splicer", "catseye", "cat_hitbox") instance=ExtResource("7_xojg2")]
+script = ExtResource("8_h2ne1")
+entrance_area = NodePath("../EntranceArea")
+cat_anim = NodePath("../Cat/AnimationPlayer")
+splicer = NodePath("../Splicer")
+catseye = NodePath("../OrangeCatseye")
+cat_hitbox = NodePath("../Cat/Area2D/CollisionPolygon2D")
+
+[node name="Snap" type="AudioStreamPlayer" parent="." unique_id=1936866330]
+stream = ExtResource("9_dfa6w")
+volume_db = 2.0
+pitch_scale = 2.0
+bus = &"Sfx"
+
+[connection signal="activated" from="Table/NpcArrow" to="MasterText" method="on_plan_interacted"]
+[connection signal="activated" from="Cat/NpcArrow" to="MasterText" method="on_cat_interacted"]
+[connection signal="body_entered" from="OrangeCatseye" to="MasterText" method="on_catseye_touch" unbinds=1]
+[connection signal="body_entered" from="EntranceArea" to="MasterText" method="on_entrance_area_touched" unbinds=1]

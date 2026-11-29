@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://ykdr2tavj7v7"]
+[gd_scene format=3 uid="uid://ykdr2tavj7v7"]
 
 [ext_resource type="Texture2D" uid="uid://chyfonylty6c4" path="res://assets/gfx/sprint_wall.png" id="1_h4ey3"]
 [ext_resource type="Script" uid="uid://djhddn7erh5ud" path="res://objects/scripts/sprint_wall.gd" id="1_q1mo5"]
@@ -202,42 +202,41 @@ _data = {
 &"idle": SubResource("Animation_cgfn8")
 }
 
-[node name="SprintWall" type="StaticBody2D"]
+[node name="SprintWall" type="StaticBody2D" unique_id=349492455]
 script = ExtResource("1_q1mo5")
 
-[node name="WallCollision" type="CollisionShape2D" parent="."]
+[node name="WallCollision" type="CollisionShape2D" parent="." unique_id=678649260]
 shape = SubResource("RectangleShape2D_q1mo5")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1354896462]
 texture = ExtResource("1_h4ey3")
 hframes = 5
 
-[node name="BreakArea" type="Area2D" parent="."]
+[node name="BreakArea" type="Area2D" parent="." unique_id=1833900390]
 collision_layer = 0
 collision_mask = 2
 
-[node name="BreakCollision" type="CollisionShape2D" parent="BreakArea"]
+[node name="BreakCollision" type="CollisionShape2D" parent="BreakArea" unique_id=387800436]
 shape = SubResource("RectangleShape2D_q1mo5")
 
-[node name="PlayerHitArea" type="Area2D" parent="."]
+[node name="PlayerHitArea" type="Area2D" parent="." unique_id=293105202]
 collision_layer = 0
 collision_mask = 8
 
-[node name="PlayerHitCollision" type="CollisionShape2D" parent="PlayerHitArea"]
+[node name="PlayerHitCollision" type="CollisionShape2D" parent="PlayerHitArea" unique_id=2088236627]
 shape = SubResource("RectangleShape2D_q1mo5")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_cgfn8")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1585209324]
+libraries/ = SubResource("AnimationLibrary_cgfn8")
+autoplay = &"idle"
 next/hit = &"idle"
 
-[node name="EnemyHit" type="AudioStreamPlayer" parent="."]
+[node name="EnemyHit" type="AudioStreamPlayer" parent="." unique_id=235556378]
 stream = ExtResource("3_hiabc")
 pitch_scale = 0.8
+bus = &"Sfx"
 
-[node name="Wobble" type="AudioStreamPlayer" parent="."]
+[node name="Wobble" type="AudioStreamPlayer" parent="." unique_id=920576586]
 stream = ExtResource("4_cgfn8")
 volume_db = 2.0
 pitch_scale = 0.8
