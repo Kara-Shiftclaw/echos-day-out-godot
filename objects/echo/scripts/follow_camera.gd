@@ -6,6 +6,7 @@ const BASE_OFFSET := Vector2(64., 64.)
 var chunk := Vector2i(9999, 9999)
 
 @export var stage_transition_parent: Node
+@export var follow_echo := true
 
 var stage_transition_spaces: Dictionary[Vector2i, StageTransition]
 
@@ -19,7 +20,8 @@ func _ready() -> void:
 			stage_transition_parent.ready.connect(calculate_stage_transitions)
 
 func _process(_delta: float) -> void:
-	recalculate_chunk()
+	if follow_echo:
+		recalculate_chunk()
 
 func recalculate_chunk() -> void:
 	var new_chunk := (Global.echo.global_position / Util.ROOM_SIZE).floor() as Vector2i

@@ -42,6 +42,9 @@
 [ext_resource type="PackedScene" uid="uid://bw2h76gm0i5fq" path="res://objects/enemies/bramble_ball.tscn" id="28_n1pf8"]
 [ext_resource type="PackedScene" uid="uid://db1opiy6dip85" path="res://objects/enemies/wolf.tscn" id="29_kk7ad"]
 [ext_resource type="PackedScene" uid="uid://wsyfo26voevu" path="res://objects/enemies/flutterfish.tscn" id="31_gjc0f"]
+[ext_resource type="Texture2D" uid="uid://d0rskdmo1sauf" path="res://assets/gfx/echo_cutscene.png" id="33_keknv"]
+[ext_resource type="Texture2D" uid="uid://r4rn37veps2n" path="res://assets/gfx/pyrite_plunge/tear.png" id="34_4odes"]
+[ext_resource type="AudioStream" uid="uid://bvbvurdmsbb76" path="res://assets/sfx/spore_shake.wav" id="35_o7d1e"]
 [ext_resource type="Script" uid="uid://c1hlfq51kiu1y" path="res://oneoff/cutscenes/sonia_fight.gd" id="39_asxn2"]
 [ext_resource type="PackedScene" uid="uid://dau3srlstnug" path="res://oneoff/bosses/sonia/sonia.tscn" id="40_mr58l"]
 [ext_resource type="PackedScene" uid="uid://b4jftahq6kq5o" path="res://oneoff/bosses/sonia/olhm_attack.tscn" id="42_fqhla"]
@@ -558,6 +561,191 @@ tracks/21/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../../Camera2D:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("DropAnimTrigger/CollisionShape2D:disabled")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("DeadEcho:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("TransitionOverlay:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("TransitionOverlay:position")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("DeadEcho:offset:x")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Shift:playing")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Burst:playing")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_keknv"]
+resource_name = "camera_fall"
+length = 4.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.90000004, 1.5999999, 2, 2.7),
+"transitions": PackedFloat32Array(1, -2, 2, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(0, 256), Vector2(0, 256), Vector2(0, 192), Vector2(0, 416), Vector2(0, 416), Vector2(0, 1024)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DropAnimTrigger/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeadEcho:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TransitionOverlay:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TransitionOverlay:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.90000004, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, -64)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DeadEcho:offset:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2.7, 3.5, 3.6, 3.6999998),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 0.0, -1.0, 1.0, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Shift:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(3.5, 3.6000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
 
 [sub_resource type="Animation" id="Animation_kfhsy"]
 resource_name = "drop_player"
@@ -770,6 +958,42 @@ tracks/16/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Sonia:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("DropAnimTrigger/CollisionShape2D:disabled")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Burst:playing")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(2.4, 2.5, 2.6, 2.6999998, 2.8, 2.8999999),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, true, true, true]
 }
 
 [sub_resource type="Animation" id="Animation_8xwni"]
@@ -1176,6 +1400,7 @@ tracks/9/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kfhsy"]
 _data = {
 &"RESET": SubResource("Animation_4nj70"),
+&"camera_fall": SubResource("Animation_keknv"),
 &"drop_player": SubResource("Animation_kfhsy"),
 &"open": SubResource("Animation_8xwni"),
 &"sonia_idle": SubResource("Animation_3kt60"),
@@ -1191,6 +1416,9 @@ size = Vector2(96, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ccgr"]
 size = Vector2(16, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xl52f"]
+size = Vector2(112, 8)
 
 [sub_resource type="Animation" id="Animation_0ta8g"]
 length = 0.001
@@ -2891,6 +3119,61 @@ move_always = true
 text = "SONIA_TAUNT_9"
 move_always = true
 
+[node name="DeadEcho" type="Sprite2D" parent="Objects/Row1" unique_id=1953659504]
+visible = false
+position = Vector2(69, 1139)
+texture = ExtResource("33_keknv")
+hframes = 5
+region_enabled = true
+region_rect = Rect2(0, 154, 120, 22)
+
+[node name="AwakePos" type="Node2D" parent="Objects/Row1/DeadEcho" unique_id=1237947647]
+position = Vector2(0, -4)
+
+[node name="DropAnimTrigger" type="Area2D" parent="Objects/Row1" unique_id=1658752495]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Row1/DropAnimTrigger" unique_id=1636282684]
+position = Vector2(64, 404)
+shape = SubResource("RectangleShape2D_xl52f")
+disabled = true
+
+[node name="TransitionOverlay" type="Node2D" parent="Objects/Row1" unique_id=536548053]
+visible = false
+z_index = 999
+
+[node name="TopTear" type="Sprite2D" parent="Objects/Row1/TransitionOverlay" unique_id=1405347515]
+texture_repeat = 2
+position = Vector2(64, 392)
+texture = ExtResource("34_4odes")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 16)
+
+[node name="BotTear" type="Sprite2D" parent="Objects/Row1/TransitionOverlay" unique_id=217307243]
+texture_repeat = 2
+position = Vector2(64, 1080)
+texture = ExtResource("34_4odes")
+flip_h = true
+flip_v = true
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 16)
+
+[node name="ColorRect" type="ColorRect" parent="Objects/Row1/TransitionOverlay" unique_id=1844930151]
+offset_top = 400.0
+offset_right = 128.0
+offset_bottom = 1072.0
+color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+
+[node name="Shift" type="AudioStreamPlayer" parent="Objects/Row1" unique_id=1863997504]
+stream = ExtResource("35_o7d1e")
+bus = &"Sfx"
+
+[node name="Burst" type="AudioStreamPlayer" parent="Objects/Row1" unique_id=1209067013]
+stream = ExtResource("19_fxphi")
+pitch_scale = 0.5
+bus = &"Sfx"
+
 [node name="Row2" type="Node2D" parent="Objects" unique_id=273631884]
 position = Vector2(0, 384)
 
@@ -3024,7 +3307,7 @@ collision_mask = 2
 process_mode = 3
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_kk7ad")
-frame_progress = 0.9193794
+frame_progress = 0.69864327
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/MineWorm" unique_id=605034632]
 position = Vector2(-3, -1)
@@ -3165,6 +3448,7 @@ offset_top = 384.0
 offset_bottom = 512.0
 other_stage = "uid://cyqutnlfcrbll"
 other_transition_name = "ToUpper"
+enabled = false
 
 [node name="ToUpper" parent="StageTransitions" unique_id=1011942358 instance=ExtResource("7_tc133")]
 visible = false
@@ -3367,6 +3651,7 @@ color = Color(0.3882353, 0.10980392, 0.3137255, 1)
 [connection signal="next" from="Objects/Row1/Dialogue/Second" to="Objects/Row1/Row1AnimationPlayer" method="play" binds= [&"sonia_sit_up"]]
 [connection signal="next" from="Objects/Row1/Dialogue/Third" to="Objects/Row1/Row1AnimationPlayer" method="play" binds= [&"sonia_sit_up"]]
 [connection signal="next" from="Objects/Row1/Dialogue/Monologue" to="." method="do_fall"]
+[connection signal="body_entered" from="Objects/Row1/DropAnimTrigger" to="." method="drop_anim_trigger" unbinds=1]
 [connection signal="on_press" from="Objects/Row2/PyriteButtonL" to="Objects/Row2/PyriteButtonR" method="force_press"]
 [connection signal="on_press" from="Objects/Row2/PyriteButtonL" to="Objects/Row2/AnimationPlayer" method="play" binds= [&"open"]]
 [connection signal="on_press" from="Objects/Row2/PyriteButtonR" to="Objects/Row2/PyriteButtonL" method="force_press"]

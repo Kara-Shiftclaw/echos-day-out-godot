@@ -53,6 +53,21 @@ func do_fall() -> void:
 	get_tree().paused = false
 	$Objects/Row1/Row1AnimationPlayer.play("drop_player")
 	$Objects/Row1/CutsceneBars.end()
+	Global.camera.follow_echo = false
+
+func drop_anim_trigger() -> void:
+	Global.echo.hide()
+	get_tree().paused = true
+	$Objects/Row1/Row1AnimationPlayer.play("camera_fall")
+	$Objects/Row1/DeadEcho.frame = Global.weight as int
+	await $Objects/Row1/Row1AnimationPlayer.animation_finished
+	get_tree().paused = false
+	Global.echo.show()
+	$Echo/JumpSound.play()
+	Global.echo.global_position = $Objects/Row1/DeadEcho/AwakePos.global_position
+	Global.echo.play_anim("jump", 1)
+	Global.echo.velocity.y = Echo.STAGE_HAZARD_BOUNCE
+	Global.camera.follow_echo = true
 
 func on_echo_land() -> void:
 	if !$SoniaFight.active and Global.camera.chunk == Vector2i(0, -1):
