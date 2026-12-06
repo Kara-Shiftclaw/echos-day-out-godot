@@ -61,7 +61,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_wejay"]
 resource_name = "land"
-length = 0.19999999999999998
+length = 0.2
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -114,7 +114,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_s0ysw"]
 resource_name = "spin"
-length = 0.19999999999999998
+length = 0.2
 loop_mode = 1
 step = 0.05
 tracks/0/type = "value"

@@ -1,0 +1,342 @@
+[gd_scene format=3 uid="uid://dkpkp1kkcqmv5"]
+
+[ext_resource type="PackedScene" uid="uid://cl77glyl0yump" path="res://common/npc_arrow.tscn" id="1_w7448"]
+[ext_resource type="Texture2D" uid="uid://claorf3a8u2uj" path="res://assets/gfx/cat_grandma.png" id="2_w2nkp"]
+[ext_resource type="PackedScene" uid="uid://byq7p58v100eo" path="res://menu/dialogue/view/textengine_text_box.tscn" id="3_g4njv"]
+[ext_resource type="PackedScene" uid="uid://c4fx5qcmjiotm" path="res://menu/dialogue/view/textengine_option_box.tscn" id="4_41fj3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0glh3"]
+size = Vector2(16, 3)
+
+[sub_resource type="GDScript" id="GDScript_07dck"]
+resource_name = "_txt_green_arena_grandma"
+script/source = "extends AbstractTextScript
+
+const ScaryDoor := preload(\"res://objects/scripts/scary_door.gd\")
+const UPGRADE_BOX_PATH := \"res://menu/dialogue/view/textengine_upgrade.tscn\"
+const PURSE_GET_TEXTURE := preload(\"res://assets/gfx/purse_get.png\")
+const CATSEYE_GET_TEXTURE := preload(\"res://assets/gfx/catseye_get.png\")
+const FLAG := \"green_catseye\"
+
+@onready var thin_cat_1: Node2D = $\"../../ThinCat\"
+@onready var thin_cat_1_em: EnemyManager = thin_cat_1.get_node(\"EnemyManager\")
+@onready var thin_cat_2: Node2D = $\"../../ThinCat2\"
+@onready var thin_cat_2_em: EnemyManager = thin_cat_2.get_node(\"EnemyManager\")
+@onready var shape: CollisionShape2D = $\"../CollisionShape2D\"
+@onready var door: ScaryDoor = $\"../../ScaryDoor\"
+var phase := 0
+var guards_killed := 0
+
+signal creep_resume
+
+
+func _ready() -> void:
+	thin_cat_1_em.die.connect(on_thin_cat_die.bind(thin_cat_1))
+	thin_cat_2_em.die.connect(on_thin_cat_die.bind(thin_cat_2))
+
+func script() -> void:
+	if Global.flags.get(FLAG, false):
+		await txt(\"GREEN_ARENA_GRANDMA_R_1\")
+		$AnimationPlayer.play(\"sit\")
+		await txt(\"GREEN_ARENA_GRANDMA_R_2\")
+		$AnimationPlayer.play(\"help\")
+		await txt(\"GREEN_ARENA_GRANDMA_R_3\")
+	else:
+		match phase:
+			0:
+				await script_phase_0()
+			1:
+				await script_phase_1()
+			2:
+				await script_phase_2()
+		
+
+func script_phase_0() -> void:
+	$AnimationPlayer.play(\"sit\")
+	await txt_r(\"GREEN_ARENA_GRANDMA\", 1, 2)
+	default_textbox.hide()
+	$\"../../CreepCat/AnimationPlayer\".play(\"creep\")
+	await creep_resume
+	$AnimationPlayer.play(\"help\")
+	await txt(\"GREEN_ARENA_GRANDMA_3\")
+	$AnimationPlayer.play(\"sit\")
+	arena_start()
+
+func script_phase_1() -> void:
+	$AnimationPlayer.play(\"RESET\")
+	var upgrade_box := load_textbox(UPGRADE_BOX_PATH)
+	upgrade_box.textbox.icon_texture = PURSE_GET_TEXTURE
+	upgrade_box.textbox.region = Rect2(40. * Global.weight as int, 0., 40., 40.)
+	await upgrade_box.txt(self, \"GREEN_ARENA_PURSE_GET\")
+	upgrade_box.textbox.hide()
+	$AnimationPlayer.play(\"help\")
+	await txt_r(\"GREEN_ARENA_GRANDMA\", 4, 5)
+	$AnimationPlayer.play(\"load_phase_2\")
+	phase = 2
+
+func script_phase_2() -> void:
+	await txt(\"GREEN_ARENA_GRANDMA_6\")
+	var upgrade_box := load_textbox(UPGRADE_BOX_PATH)
+	upgrade_box.textbox.icon_texture = CATSEYE_GET_TEXTURE
+	upgrade_box.textbox.region = Rect2(40. * Global.weight as int, 40., 40., 40.)
+	await upgrade_box.txt(self, \"GREEN_CATSEYE_GET\")
+	Global.flags[FLAG] = true
+	door.open()
+
+
+func do_creep_resume() -> void:
+	creep_resume.emit()
+
+func arena_start() -> void:
+	thin_cat_1.arena_start()
+	thin_cat_2.global_position = $\"../../CreepCat\".global_position
+	thin_cat_2_em.chunk_load()
+	$\"../../CreepCat/AnimationPlayer\".play(\"RESET\")
+	
+	Global.echo_died.connect(arena_failed)
+	shape.set_deferred(\"disabled\", true)
+	door.close()
+	phase = 1
+
+func arena_failed() -> void:
+	phase = 0
+	guards_killed = 0
+	shape.set_deferred(\"disabled\", false)
+	Global.echo_died.disconnect(arena_failed)
+	door.open()
+
+func on_thin_cat_die(cat: Node2D) -> void:
+	if thin_cat_1_em.health <= 0 and thin_cat_2_em.health <= 0:
+		$\"../../Purse\".position.x = cat.position.x
+		$AnimationPlayer.play(\"purse_drop\")
+
+func on_guard_die() -> void:
+	guards_killed += 1
+	if guards_killed == 3:
+		shape.set_deferred(\"disabled\", false)
+		Global.echo_died.disconnect(arena_failed)
+		$AnimationPlayer.play(\"help\")
+"
+
+[sub_resource type="Animation" id="Animation_2g2et"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Purse:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Purse/Sprite2D:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Purse/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_mctb7"]
+resource_name = "help"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_73dqb"]
+resource_name = "load_phase_2"
+length = 5.0
+step = 1.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MultiCorvidFlyover")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"fly_left"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MultiCorvidFlyover2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"fly_right"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MultiCorvidFlyover3")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"fly_left"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_l3svk"]
+resource_name = "purse_drop"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Purse:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Purse/Sprite2D:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(0.5, 2, 1),
+"update": 0,
+"values": [-4.0, -12.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Purse/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_y1dn2"]
+resource_name = "sit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l3svk"]
+_data = {
+&"RESET": SubResource("Animation_2g2et"),
+&"help": SubResource("Animation_mctb7"),
+&"load_phase_2": SubResource("Animation_73dqb"),
+&"purse_drop": SubResource("Animation_l3svk"),
+&"sit": SubResource("Animation_y1dn2")
+}
+
+[node name="Grandma" type="Area2D" unique_id=1819750319]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=727642697]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_0glh3")
+
+[node name="NpcArrow" parent="." unique_id=697851753 node_paths=PackedStringArray("activation_area") instance=ExtResource("1_w7448")]
+position = Vector2(0, -27)
+activation_area = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1550844301]
+position = Vector2(0, -12)
+texture = ExtResource("2_w2nkp")
+hframes = 4
+
+[node name="Text" type="Node" parent="." unique_id=1402438294]
+script = SubResource("GDScript_07dck")
+default_textbox_scene = ExtResource("3_g4njv")
+default_option_box_scene = ExtResource("4_41fj3")
+metadata/_custom_type_script = "uid://cim4peaccojq3"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Text" unique_id=930566133]
+process_mode = 3
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_l3svk")
+autoplay = &"help"
+
+[connection signal="activated" from="NpcArrow" to="Text" method="start"]

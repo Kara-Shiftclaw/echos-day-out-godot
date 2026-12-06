@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y += Echo.GRAVITY * delta
 	
 	if is_on_ceiling():
-		velocity.y = -old_velocity.y
+		velocity.y = max(-old_velocity.y, velocity.y)
 	if is_on_wall():
 		velocity.x = -old_velocity.x
 	if is_on_floor() and $AnimationPlayer.current_animation == "spin":

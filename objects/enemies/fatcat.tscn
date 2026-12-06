@@ -93,7 +93,7 @@ tracks/5/keys = {
 
 [sub_resource type="Animation" id="Animation_esuov"]
 resource_name = "attack"
-length = 2.0
+length = 1.8
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -102,7 +102,7 @@ tracks/0/path = NodePath("Flip/RFSprite2Dv2:current_frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.7, 0.8, 0.9, 1.1999999, 1.6),
+"times": PackedFloat32Array(0, 0.5, 0.6, 0.7, 0.99999994, 1.4000001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [5, 6, 8, 1, 4, 1]
@@ -126,7 +126,7 @@ tracks/2/path = NodePath("Swipe:playing")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.7),
+"times": PackedFloat32Array(0.5),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -138,7 +138,7 @@ tracks/3/path = NodePath("Whistle:playing")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(1.1999999),
+"times": PackedFloat32Array(0.99999994),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -150,7 +150,7 @@ tracks/4/path = NodePath(".")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.6, 2),
+"times": PackedFloat32Array(0, 1.4000001, 1.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": [],
@@ -170,7 +170,7 @@ tracks/5/path = NodePath("Flip/Knockback/CollisionShape2D:disabled")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.7, 0.8),
+"times": PackedFloat32Array(0, 0.5, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
