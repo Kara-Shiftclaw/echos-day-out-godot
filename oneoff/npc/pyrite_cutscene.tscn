@@ -1,0 +1,504 @@
+[gd_scene format=3 uid="uid://xcbnmhwtosym"]
+
+[ext_resource type="Texture2D" uid="uid://bc03cxjypgj6s" path="res://assets/gfx/pyrite.png" id="1_4wj7u"]
+[ext_resource type="Texture2D" uid="uid://whu3xqsjq22i" path="res://assets/gfx/pyrite_supplemental.png" id="1_26c34"]
+[ext_resource type="Script" uid="uid://byf8cwr2ke4ky" path="res://common/rf_sprite_2d_v2.gd" id="2_16stp"]
+[ext_resource type="PackedScene" uid="uid://cl77glyl0yump" path="res://common/npc_arrow.tscn" id="3_hmfak"]
+[ext_resource type="PackedScene" uid="uid://3jpuhtpuk4j4" path="res://menu/dialogue/view/text_script_base.tscn" id="5_b5mxn"]
+[ext_resource type="Script" uid="uid://0711guo1b0jb" path="res://oneoff/npc/scripts/_txt_pyrite_npc.gd" id="6_hd8hp"]
+[ext_resource type="Texture2D" uid="uid://d0rskdmo1sauf" path="res://assets/gfx/echo_cutscene.png" id="7_85t0v"]
+[ext_resource type="AudioStream" uid="uid://bvbvurdmsbb76" path="res://assets/sfx/spore_shake.wav" id="8_kfg8u"]
+[ext_resource type="AudioStream" uid="uid://df70dwd7hcqel" path="res://assets/sfx/lightning_crash.mp3" id="9_5i6gr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xl52f"]
+size = Vector2(32, 2)
+
+[sub_resource type="Animation" id="Animation_85t0v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoldPile/RFSprite2Dv2:current_frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pyrite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pyrite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(33, 59)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pyrite:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-12]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("EchoLookUp:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HeavyShake:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LightShake:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_kfg8u"]
+resource_name = "close_eyes"
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pyrite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_vr182"]
+resource_name = "close_eyes_no_eye"
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pyrite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [12]
+}
+
+[sub_resource type="Animation" id="Animation_mlgin"]
+resource_name = "point_up"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pyrite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 3, 4, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EchoLookUp:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ur58o"]
+resource_name = "pyrite_emerge"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoldPile/RFSprite2Dv2:current_frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.5, 0.59999996, 0.70000005),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 0, 1, 2, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pyrite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.7, 1.8000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 5, 6, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pyrite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.4, 1.7),
+"transitions": PackedFloat32Array(1, 0.5, 2, 1),
+"update": 0,
+"values": [Vector2(33, 59), Vector2(33, 59), Vector2(33, 32), Vector2(33, 53)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pyrite:z_index")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [-12, -12, 1]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HeavyShake:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LightShake:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_dxj6o"]
+resource_name = "remove_eye"
+length = 1.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pyrite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.6, 0.7, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 7, 8, 7, 8, 9, 10]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LightShake:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HeavyShake:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_5i6gr"]
+resource_name = "smug"
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pyrite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_0to0r"]
+resource_name = "smug_no_eye"
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pyrite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [11]
+}
+
+[sub_resource type="Animation" id="Animation_8nhqh"]
+resource_name = "stand"
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pyrite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_xy532"]
+resource_name = "stand_no_eye"
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pyrite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [10]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kfg8u"]
+_data = {
+&"RESET": SubResource("Animation_85t0v"),
+&"close_eyes": SubResource("Animation_kfg8u"),
+&"close_eyes_no_eye": SubResource("Animation_vr182"),
+&"point_up": SubResource("Animation_mlgin"),
+&"pyrite_emerge": SubResource("Animation_ur58o"),
+&"remove_eye": SubResource("Animation_dxj6o"),
+&"smug": SubResource("Animation_5i6gr"),
+&"smug_no_eye": SubResource("Animation_0to0r"),
+&"stand": SubResource("Animation_8nhqh"),
+&"stand_no_eye": SubResource("Animation_xy532")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebcf1"]
+size = Vector2(8, 40)
+
+[node name="PyriteScene" type="Node2D" unique_id=2105030585]
+process_mode = 3
+
+[node name="Pyrite" type="Sprite2D" parent="." unique_id=900502842]
+z_index = -12
+position = Vector2(33, 59)
+texture = ExtResource("1_4wj7u")
+offset = Vector2(0, -0.5)
+flip_h = true
+hframes = 13
+frame = 1
+
+[node name="LogPlatform" type="StaticBody2D" parent="." unique_id=1440291990]
+position = Vector2(8, 64)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="LogPlatform" unique_id=924019135]
+polygon = PackedVector2Array(63, 0, 63, 8, 39, 8, 39, 16, 0, 16, 0, 0)
+
+[node name="Logs" type="Sprite2D" parent="LogPlatform" unique_id=1238431840]
+z_index = -12
+position = Vector2(-1, 0)
+texture = ExtResource("1_26c34")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 32, 64, 16)
+
+[node name="Chain1" type="Sprite2D" parent="LogPlatform" unique_id=2079679589]
+z_index = -12
+position = Vector2(52, -4)
+texture = ExtResource("1_26c34")
+region_enabled = true
+region_rect = Rect2(33, 16, 8, 8)
+
+[node name="Chain2" type="Sprite2D" parent="LogPlatform" unique_id=1311402313]
+z_index = -13
+position = Vector2(44, -12)
+texture = ExtResource("1_26c34")
+region_enabled = true
+region_rect = Rect2(33, 16, 8, 8)
+
+[node name="Chain3" type="Sprite2D" parent="LogPlatform" unique_id=326367975]
+z_index = -13
+position = Vector2(36, -20)
+texture = ExtResource("1_26c34")
+region_enabled = true
+region_rect = Rect2(33, 16, 8, 8)
+
+[node name="Chain4" type="Sprite2D" parent="LogPlatform" unique_id=592076044]
+z_index = -13
+position = Vector2(28, -28)
+texture = ExtResource("1_26c34")
+region_enabled = true
+region_rect = Rect2(33, 16, 8, 8)
+
+[node name="Chain5" type="Sprite2D" parent="LogPlatform" unique_id=1918943554]
+z_index = -13
+position = Vector2(20, -36)
+texture = ExtResource("1_26c34")
+region_enabled = true
+region_rect = Rect2(33, 16, 8, 8)
+
+[node name="Chain6" type="Sprite2D" parent="LogPlatform" unique_id=888294477]
+z_index = -12
+position = Vector2(12, -44)
+texture = ExtResource("1_26c34")
+region_enabled = true
+region_rect = Rect2(33, 16, 8, 8)
+
+[node name="GoldPile" type="Area2D" parent="." unique_id=449947612]
+position = Vector2(32, 64)
+collision_layer = 0
+collision_mask = 2
+
+[node name="RFSprite2Dv2" type="Sprite2D" parent="GoldPile" unique_id=1267816117]
+position = Vector2(1, -7)
+texture = ExtResource("1_26c34")
+offset = Vector2(0, -0.5)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 15)
+script = ExtResource("2_16stp")
+frame_count = 3
+frame_regions = Array[Rect2]([Rect2(0, 0, 32, 15), Rect2(33, 0, 31, 15), Rect2(0, 16, 32, 15)])
+frame_offsets = Array[Vector2]([Vector2(0, -0.5), Vector2(0.5, -0.5), Vector2(0, -0.5)])
+frame_0_region = Rect2(0, 0, 32, 15)
+frame_0_offset = Vector2(0, -0.5)
+frame_1_region = Rect2(33, 0, 31, 15)
+frame_1_offset = Vector2(0.5, -0.5)
+frame_2_region = Rect2(0, 16, 32, 15)
+frame_2_offset = Vector2(0, -0.5)
+metadata/_custom_type_script = "uid://byf8cwr2ke4ky"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoldPile" unique_id=732518317]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_xl52f")
+
+[node name="NpcArrow" parent="GoldPile" unique_id=697851753 node_paths=PackedStringArray("activation_area") instance=ExtResource("3_hmfak")]
+position = Vector2(2, -22)
+activation_area = NodePath("..")
+
+[node name="GoldInteract" parent="." unique_id=1096936482 node_paths=PackedStringArray("point_up", "leave_detect_shape") instance=ExtResource("5_b5mxn")]
+script = ExtResource("6_hd8hp")
+point_up = NodePath("../EchoLookUp")
+leave_detect_shape = NodePath("../LeaveDetect/CollisionShape2D")
+
+[node name="EchoLookUp" type="Sprite2D" parent="." unique_id=2073155124]
+visible = false
+position = Vector2(58, 55)
+texture = ExtResource("7_85t0v")
+flip_h = true
+hframes = 5
+region_enabled = true
+region_rect = Rect2(0, 176, 120, 22)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=120291755]
+libraries/ = SubResource("AnimationLibrary_kfg8u")
+
+[node name="LightShake" type="AudioStreamPlayer" parent="." unique_id=911332026]
+stream = ExtResource("8_kfg8u")
+bus = &"Sfx"
+
+[node name="HeavyShake" type="AudioStreamPlayer" parent="." unique_id=2106585933]
+stream = ExtResource("9_5i6gr")
+pitch_scale = 1.3
+bus = &"Sfx"
+
+[node name="LeaveDetect" type="Area2D" parent="." unique_id=1563352050]
+position = Vector2(51, 92)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeaveDetect" unique_id=1276729962]
+shape = SubResource("RectangleShape2D_ebcf1")
+disabled = true
+
+[connection signal="activated" from="GoldPile/NpcArrow" to="GoldInteract" method="start"]
+[connection signal="body_entered" from="LeaveDetect" to="GoldInteract" method="start" unbinds=1 binds= ["ignored_script"]]

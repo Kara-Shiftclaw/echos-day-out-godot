@@ -22,7 +22,7 @@ func script() -> void:
 	await txt("PLACEHOLDER_1")
 	await txt("PLACEHOLDER_2")
 
-func start() -> void:
+func start(script_func := "script") -> void:
 	if pause_unpause:
 		get_tree().paused = true
 	in_progress = true
@@ -31,7 +31,7 @@ func start() -> void:
 	Global.camera.add_child(default_textbox)
 	registered_textboxes.push_back(default_textbox)
 	
-	await script()
+	await call(script_func)
 	
 	for textbox in registered_textboxes:
 		if is_instance_valid(textbox) and textbox.auto_free:
