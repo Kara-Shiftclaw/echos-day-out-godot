@@ -28,20 +28,7 @@ func recalculate_chunk() -> void:
 	if new_chunk != chunk:
 		var stage_transition: StageTransition = stage_transition_spaces.get(new_chunk)
 		if stage_transition != null and stage_transition.enabled:
-			Global.can_pause = false
-			Global.add_explored_space(new_chunk.x, new_chunk.y)
-			var transition_other_side := Vector2(new_chunk - chunk) * (Util.ROOM_SIZE + 1.)
-			var new_world_offset := Global.echo.global_position + transition_other_side - stage_transition.global_position
-			var transition_chunk_offset := ((Global.echo.global_position - stage_transition.global_position) / Util.ROOM_SIZE).floor() as Vector2i
-			var other_transition_path = stage_transition.get_other_transition_path()
-			var jumping_up := new_chunk.y == chunk.y - 1
-			
-			var transition := Echo.DeathScreen.instantiate()
-			add_child(transition)
-			transition.halfway.connect(func():
-				Global.load_new_stage(stage_transition.other_stage, new_world_offset, transition_chunk_offset, other_transition_path, jumping_up)
-				Global.can_pause = true
-			)
+			perform_stage_transition(stage_transition, new_chunk)
 		else:
 			chunk = new_chunk
 			Global.load_chunk(chunk.x, chunk.y)
@@ -52,6 +39,25 @@ func calculate_stage_transitions() -> void:
 		for room in stage_transition.get_all_rooms():
 			stage_transition_spaces[Vector2i(room)] = stage_transition
 	print(stage_transition_spaces)
+
+func perform_stage_transition(stage_transition: StageTransition, new_chunk: Vector2i) -> void:
+	Global.can_pause = false
+	Global.add_explored_space(new_chunk.x, new_chunk.y)
+	var transition_other_side := Vector2(new_chunk - chunk) * (Util.ROOM_SIZE + 1.)
+	var new_world_offset := Global.echo.global_position + transition_other_side - stage_transition.global_position
+	var transition_chunk_offset := ((Global.echo.global_position - stage_transition.global_position) / Util.ROOM_SIZE).floor() as Vector2i
+	var other_transition_path = stage_transition.get_other_transition_path()
+	var jumping_up := new_chunk.y == chunk.y - 1
+	
+	var transition := Echo.DeathScreen.instantiate()
+	add_child(transition)
+	transition.halfway.connect(func():
+		Global.load_new_stage(stage_transition.other_stage, new_world_offset, transition_chunk_offset, other_transition_path, jumping_up)
+		Global.can_pause = true
+	)
+
+func chunk_bounds() -> Rect2:
+	return Rect2(global_position, Vector2(Util.ROOM_SIZE, Util.ROOM_SIZE))
 
 func screen_shake() -> void:
 	offset.x += randf_range(-2., 2.)

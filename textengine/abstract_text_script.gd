@@ -28,7 +28,7 @@ func start(script_func := "script") -> void:
 	in_progress = true
 	text_started.emit()
 	default_textbox = default_textbox_scene.instantiate()
-	Global.camera.add_child(default_textbox)
+	Global.add_camera_child(default_textbox)
 	registered_textboxes.push_back(default_textbox)
 	
 	await call(script_func)
@@ -94,7 +94,7 @@ func d_opt(display_text: String, description: String = "") -> TextEngine.Option:
 func load_textbox(path: String) -> TextBoxWrapper:
 	var textbox: TextBox = load(path).instantiate()
 	textbox.visible = false
-	Global.camera.add_child(textbox)
+	Global.add_camera_child(textbox)
 	registered_textboxes.push_back(textbox)
 	
 	return TextBoxWrapper.new(textbox)

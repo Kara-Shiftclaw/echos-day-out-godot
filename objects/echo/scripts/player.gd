@@ -29,6 +29,7 @@ signal respawned()
 @abstract func new_stage_jump() -> void
 @abstract func on_respawn_same_stage() -> void
 @abstract func should_be_player() -> bool
+@abstract func stop_jump() -> void
 
 func _ready() -> void:
 	if should_be_player():
@@ -133,7 +134,7 @@ func binding_hurtbox_hit(_other: Node2D) -> void:
 
 func spawn_death_screen() -> void:
 	var death_screen := Echo.DeathScreen.instantiate()
-	Global.camera.add_child(death_screen)
+	Global.add_camera_child(death_screen)
 
 func respawn() -> void:
 	if Global.last_save_stage != get_tree().current_scene.scene_file_path:

@@ -28,6 +28,7 @@ const COMPLETION_PERCENTAGE_FLAGS := {
 
 signal save()
 signal chunk_loaded(cx: int, cy: int)
+signal multichunk_loaded(chunks: Array[Vector2i])
 signal echo_health_changed(value: float)
 signal echo_died()
 
@@ -291,7 +292,7 @@ func load_new_stage(stage: String,
 		add_explored_space(other_transition_chunk.x, other_transition_chunk.y)
 		
 		var transition := Echo.DeathScreen.instantiate()
-		camera.add_child(transition)
+		add_camera_child(transition)
 		transition.fade_in()
 	, ConnectFlags.CONNECT_ONE_SHOT)
 
@@ -312,7 +313,7 @@ func portal_to_new_stage(dest_title: Portal.Title):
 		health_bar.recalculate_health_bar(health)
 		
 		var transition := Echo.DeathScreen.instantiate()
-		camera.add_child(transition)
+		add_camera_child(transition)
 		transition.fade_in()
 		get_tree().paused = false
 		call_deferred("load_chunk", camera.chunk.x, camera.chunk.y)
@@ -330,7 +331,7 @@ func full_respawn():
 		camera.recalculate_chunk()
 		
 		var transition := Echo.DeathScreen.instantiate()
-		camera.add_child(transition)
+		add_camera_child(transition)
 		transition.fade_in()
 	, ConnectFlags.CONNECT_ONE_SHOT)
 
@@ -399,7 +400,7 @@ func play_music(song_stream: AudioStream) -> void:
 
 func _input(event: InputEvent) -> void:
 	if echo != null and !get_tree().paused and event.is_action("pause") and event.is_pressed() and can_pause:
-		camera.add_child(PauseMenu.instantiate())
+		add_camera_child(PauseMenu.instantiate())
 		get_tree().paused = true
 
 func _notification(what: int) -> void:
@@ -427,6 +428,17 @@ func has_node_flag(node: Node, flag: String) -> bool:
 func load_chunk(cx: int, cy: int) -> void:
 	chunk_loaded.emit(cx, cy)
 	add_explored_space(cx, cy)
+
+func load_multichunk(multichunk: Rect2i) -> void:
+	var split_chunks: Array[Vector2i] = []
+	for xi in range(multichunk.position.x, multichunk.end.x):
+		for yi in range(multichunk.position.y, multichunk.end.y):
+			split_chunks.append(Vector2i(xi, yi))
+	multichunk_loaded.emit(split_chunks)
+
+func add_camera_child(node: Node) -> void:
+	if health_bar != null and is_instance_valid(health_bar):
+		health_bar.get_parent().add_child(node)
 
 func add_explored_space(cx: int, cy: int, stage = null) -> void:
 	if stage == null:

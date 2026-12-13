@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bqafw7jt0pgxq"]
+[gd_scene format=3 uid="uid://bqafw7jt0pgxq"]
 
 [ext_resource type="PackedScene" uid="uid://db3eeohmu8tk0" path="res://common/flicker.tscn" id="1_84qnt"]
 [ext_resource type="Script" uid="uid://bex0nkrbtswuc" path="res://objects/echo/scripts/upgrade.gd" id="1_bsnkp"]
@@ -796,61 +796,59 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uneoq"]
 size = Vector2(2, 2)
 
-[node name="Upgrade" type="Area2D"]
+[node name="Upgrade" type="Area2D" unique_id=824601516]
 z_index = -11
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_bsnkp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733695829]
 shape = SubResource("RectangleShape2D_bsnkp")
 disabled = true
 
-[node name="Flicker" parent="." instance=ExtResource("1_84qnt")]
+[node name="Flicker" parent="." unique_id=712242071 instance=ExtResource("1_84qnt")]
 
-[node name="Blob1" type="Sprite2D" parent="."]
+[node name="Blob1" type="Sprite2D" parent="." unique_id=757569077]
 position = Vector2(-2, -1)
 texture = ExtResource("2_uneoq")
 
-[node name="Blob2" type="Sprite2D" parent="."]
+[node name="Blob2" type="Sprite2D" parent="." unique_id=1488391505]
 position = Vector2(-2, 1)
 texture = ExtResource("2_uneoq")
 offset = Vector2(3, 3)
 
-[node name="Blob3" type="Sprite2D" parent="."]
+[node name="Blob3" type="Sprite2D" parent="." unique_id=366055859]
 position = Vector2(-4, 1)
 texture = ExtResource("2_uneoq")
 offset = Vector2(6, 0)
 
-[node name="Blob4" type="Sprite2D" parent="."]
+[node name="Blob4" type="Sprite2D" parent="." unique_id=1759842437]
 position = Vector2(-4, -1)
 texture = ExtResource("2_uneoq")
 offset = Vector2(3, -3)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_s0bhy")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1661866331]
+libraries/ = SubResource("AnimationLibrary_s0bhy")
+autoplay = &"idle"
 
-[node name="EchoGain" type="Sprite2D" parent="."]
+[node name="EchoGain" type="Sprite2D" parent="." unique_id=1475087532]
 visible = false
 texture = ExtResource("3_uneoq")
 hframes = 10
 
-[node name="EnergyOrbCollector" type="StaticBody2D" parent="EchoGain"]
+[node name="EnergyOrbCollector" type="StaticBody2D" parent="EchoGain" unique_id=148491222]
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EchoGain/EnergyOrbCollector"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EchoGain/EnergyOrbCollector" unique_id=3362826]
 shape = SubResource("RectangleShape2D_uneoq")
 
-[node name="Bell" type="AudioStreamPlayer" parent="."]
+[node name="Bell" type="AudioStreamPlayer" parent="." unique_id=1213513122]
 stream = ExtResource("5_i11xc")
 pitch_scale = 1.5
 bus = &"Sfx"
 
-[node name="Burst" type="AudioStreamPlayer" parent="."]
+[node name="Burst" type="AudioStreamPlayer" parent="." unique_id=1518954592]
 stream = ExtResource("6_1j5lb")
 pitch_scale = 1.5
 bus = &"Sfx"

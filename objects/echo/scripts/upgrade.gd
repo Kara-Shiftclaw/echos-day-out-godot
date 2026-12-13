@@ -89,7 +89,7 @@ func upgrade_popup() -> void:
 		popup_path = DOUBLE_JUMP_POPUP_PATH
 	
 	var upgrade_get_popup: TextBoxView = load(popup_path).instantiate()
-	Global.camera.add_child(upgrade_get_popup)
+	Global.add_camera_child(upgrade_get_popup)
 	upgrade_get_popup.close_signaled.connect(Global.unpause)
 	collected.emit()
 	queue_free()

@@ -61,7 +61,7 @@ func try_quit() -> void:
 	(get_parent().get_parent() as Control).focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	var quit_dialogue: Control = QuitDialogue.instantiate()
 	quit_dialogue.not_quitting.connect(on_not_quitting)
-	Global.camera.add_child(quit_dialogue)
+	Global.add_camera_child(quit_dialogue)
 
 func on_not_quitting() -> void:
 	(get_parent().get_parent() as Control).focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED

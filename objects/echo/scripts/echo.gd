@@ -272,6 +272,9 @@ func on_respawn_same_stage() -> void:
 	can_move = true
 	is_crushing = false
 
+func stop_jump() -> void:
+	$JumpTimer.stop()
+
 func get_desired_speed() -> float:
 	if is_sprinting:
 		return SPRINT_SPEED

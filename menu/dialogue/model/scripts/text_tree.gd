@@ -14,4 +14,4 @@ func render() -> void:
 
 func render_child(idx: int) -> void:
 	var text_box: TextBoxView = get_child(idx).render()
-	Global.camera.add_child(text_box)
+	Global.add_camera_child(text_box)

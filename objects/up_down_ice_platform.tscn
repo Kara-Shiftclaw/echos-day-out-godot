@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bqu6an32u1fo8"]
+
+[ext_resource type="Script" uid="uid://bij3w2pgy3lka" path="res://objects/scripts/up_down_ice_platform.gd" id="1_fdmsj"]
+[ext_resource type="Texture2D" uid="uid://clbwtlq1r2a4x" path="res://assets/gfx/prototype/ice_platform.png" id="1_ldvs2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xl52f"]
+size = Vector2(16, 3)
+
+[node name="UpDownIcePlatform" type="ReferenceRect" unique_id=1639779116]
+offset_left = -8.0
+offset_right = 8.0
+offset_bottom = 40.0
+border_color = Color(0.21960784, 0.5882353, 0.105882354, 1)
+script = ExtResource("1_fdmsj")
+
+[node name="UpDownIcePlatform" type="AnimatableBody2D" parent="." unique_id=76854395]
+position = Vector2(8, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpDownIcePlatform" unique_id=359090175]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_xl52f")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1673931002]
+position = Vector2(8, 0)
+texture = ExtResource("1_ldvs2")
+offset = Vector2(0, -1)

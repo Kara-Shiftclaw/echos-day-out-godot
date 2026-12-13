@@ -43,13 +43,8 @@ func _ready() -> void:
 		respawn.emit()
 	)
 	chunk = Vector2i(floori(parent.global_position.x / Util.ROOM_SIZE), floori(parent.global_position.y / Util.ROOM_SIZE))
-	Global.chunk_loaded.connect(func(cx: int, cy: int) -> void:
-		if chunk.x == cx and chunk.y == cy:
-			chunk_load()
-		elif parent.can_process():
-			chunk_left.emit()
-			parent.process_mode = Node.PROCESS_MODE_DISABLED
-	)
+	Global.chunk_loaded.connect(on_chunk_load)
+	Global.multichunk_loaded.connect(Util.on_multichunk_callable(chunk, on_chunk_load))
 	
 	for shader_node in shader_nodes:
 		$ShaderNodeOffTimer.connect("timeout", func():
@@ -58,6 +53,13 @@ func _ready() -> void:
 		$ShaderNodeHalfTimer.connect("timeout", func():
 			shader_node.set_instance_shader_parameter("strength", 1)
 		)
+
+func on_chunk_load(cx: int, cy: int) -> void:
+	if chunk.x == cx and chunk.y == cy:
+		chunk_load()
+	elif get_parent().can_process():
+		chunk_left.emit()
+		get_parent().process_mode = Node.PROCESS_MODE_DISABLED
 
 func on_hit(attacker: Node2D) -> void:
 	var maybe_damage = attacker.get_node_or_null("Damage")

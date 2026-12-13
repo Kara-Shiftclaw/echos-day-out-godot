@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bxa6yf7r02v1s"]
+[gd_scene format=3 uid="uid://bxa6yf7r02v1s"]
 
 [ext_resource type="Texture2D" uid="uid://b28p8x51jfc5o" path="res://assets/gfx/echo_blob.png" id="1_i23ia"]
 [ext_resource type="Script" uid="uid://ddgk6t87qp5sg" path="res://objects/echo/scripts/echo_blob.gd" id="1_tydmx"]
@@ -556,69 +556,67 @@ interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.53107345, 0.8079096)
 colors = PackedColorArray(1, 1, 1, 1, 0.78039217, 0.44705883, 0.28235295, 1, 0.67058825, 0.17254902, 0.26666668, 1)
 
-[node name="EchoBlob" type="CharacterBody2D"]
+[node name="EchoBlob" type="CharacterBody2D" unique_id=65749889]
 collision_layer = 2
 floor_block_on_wall = false
 script = ExtResource("1_tydmx")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=521686094]
 position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_tydmx")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1280054907]
 z_index = 3
 position = Vector2(0, 2)
 texture = ExtResource("1_i23ia")
 hframes = 6
 vframes = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_g8frm")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=816109479]
+libraries/ = SubResource("AnimationLibrary_g8frm")
 next/attack = &"idle"
 next/stop_noclip = &"idle"
 
-[node name="CoyoteTimeTimer" type="Timer" parent="."]
+[node name="CoyoteTimeTimer" type="Timer" parent="." unique_id=1731449108]
 wait_time = 0.1
 one_shot = true
 
-[node name="JumpTimer" type="Timer" parent="."]
+[node name="JumpTimer" type="Timer" parent="." unique_id=1177396634]
 one_shot = true
 
-[node name="AttackCooldownTimer" type="Timer" parent="."]
+[node name="AttackCooldownTimer" type="Timer" parent="." unique_id=871151510]
 wait_time = 0.3
 one_shot = true
 
-[node name="InvinFrameTimer" type="Timer" parent="."]
+[node name="InvinFrameTimer" type="Timer" parent="." unique_id=43189110]
 wait_time = 0.2
 one_shot = true
 
-[node name="EnemyHurtbox" type="Area2D" parent="."]
+[node name="EnemyHurtbox" type="Area2D" parent="." unique_id=1239161543]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=816956901]
 position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_tydmx")
 
-[node name="StageHurtbox" type="Area2D" parent="."]
+[node name="StageHurtbox" type="Area2D" parent="." unique_id=12761979]
 collision_layer = 0
 collision_mask = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StageHurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StageHurtbox" unique_id=1173859033]
 position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_tydmx")
 
-[node name="BindingHurtbox" type="Area2D" parent="."]
+[node name="BindingHurtbox" type="Area2D" parent="." unique_id=1527566902]
 collision_layer = 0
 collision_mask = 256
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BindingHurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BindingHurtbox" unique_id=278664203]
 position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_tydmx")
 
-[node name="HurtParticles" type="CPUParticles2D" parent="."]
+[node name="HurtParticles" type="CPUParticles2D" parent="." unique_id=655795693]
 z_index = 10
 emitting = false
 amount = 10
@@ -633,31 +631,31 @@ initial_velocity_min = 150.0
 initial_velocity_max = 250.0
 color_ramp = SubResource("Gradient_fnajf")
 
-[node name="AttackSound" type="AudioStreamPlayer" parent="."]
+[node name="AttackSound" type="AudioStreamPlayer" parent="." unique_id=1062223403]
 stream = ExtResource("5_6gihp")
 volume_db = 4.0
 bus = &"Sfx"
 
-[node name="DeathExp1" type="AudioStreamPlayer" parent="."]
+[node name="DeathExp1" type="AudioStreamPlayer" parent="." unique_id=750220138]
 stream = ExtResource("6_qgop2")
 volume_db = 8.0
 bus = &"Sfx"
 
-[node name="DeathExp2" type="AudioStreamPlayer" parent="."]
+[node name="DeathExp2" type="AudioStreamPlayer" parent="." unique_id=1638901159]
 stream = ExtResource("7_yit3d")
 volume_db = 8.0
 bus = &"Sfx"
 
-[node name="DamageBox" type="Area2D" parent="."]
+[node name="DamageBox" type="Area2D" parent="." unique_id=1163380583]
 collision_layer = 8
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageBox" unique_id=293010306]
 position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_tydmx")
 disabled = true
 
-[node name="Damage" type="Node" parent="DamageBox"]
+[node name="Damage" type="Node" parent="DamageBox" unique_id=1259561267]
 script = ExtResource("3_g8frm")
 active = false
 metadata/_custom_type_script = "uid://cd06ykx2xlfww"

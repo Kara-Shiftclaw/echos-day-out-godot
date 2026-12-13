@@ -15,6 +15,11 @@ static func off_edge_in_direction(moving_right: bool, left: FloorDetector, right
 static func off_screen_in_direction(moving_right: bool, left: VisibleOnScreenNotifier2D, right: VisibleOnScreenNotifier2D) -> bool:
 	return (moving_right and !right.is_on_screen()) or (!moving_right and !left.is_on_screen())
 
+static func outside_bounds_in_direction(moving_right: bool, bounds: Rect2, left: Node2D, right: Node2D) -> bool:
+	var left_pos := left.global_position
+	var right_pos := right.global_position
+	return (!bounds.has_point(right_pos)) if moving_right else (!bounds.has_point(left_pos))
+
 static func chunk_of(global_position: Vector2) -> Vector2i:
 	return Vector2i(global_position / Vector2(ROOM_SIZE, ROOM_SIZE))
 
@@ -34,6 +39,14 @@ static func deserialize(dict: Dictionary, empty_obj: Object) -> void:
 		var property_name: String = property["name"]
 		if dict.has(property_name):
 			empty_obj.set(property_name, dict.get(property_name))
+
+static func on_multichunk_callable(chunk: Vector2i, on_chunk: Callable) -> Callable:
+	return func(multichunk: Array[Vector2i]):
+		for loaded_chunk in multichunk:
+			if loaded_chunk == chunk:
+				on_chunk.call(loaded_chunk.x, loaded_chunk.y)
+				return
+		on_chunk.call(-999, -999)
 
 static func calculate_quadratic_jump(x_offset: float, max_height: float, duration_to_even: float) -> QuadraticJump:
 	var x_velocity := x_offset / duration_to_even
