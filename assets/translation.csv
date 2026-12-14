@@ -732,3 +732,10 @@ YELLOW_BATSEYE_GET,"You got a Yellow Batseye! Wait, is that the same as the othe
 YELLOW_BATSEYE_PYRITE_16,"Oh before you go. Terms of service. You leave this room with that bat's eye, you agree to give me your soul~"
 YELLOW_BATSEYE_PYRITE_17,...Unleeeess you bring me more of ~my namesake~ for me to consume and replace it with.
 PYRITE_NPC_IGNORE,WHAT A BUFFOON. THE FOOLISH DRAGONESS ASSUMES OUR PACT WILL BE STRAIGHTFORWARD.
+FOGGED_LENS_GET,"You got the Clouded Lens! It's completely useless!"
+FOGGED_LENS_1,(A thick fog is rolling in.)
+FOGGED_LENS_2,"(The fog is so thick, you cannot see your own hand.)"
+FOGGED_LENS_3,(You are completely blinded by the fog.)
+FOGGED_LENS_4,"(Though, out of the corner of your eye, there is a perfect hole in the fog.)"
+FOGGED_LENS_5,"(Through the Clouded Lens, the fog is completely gone.)"
+FOGGED_LENS_6,"(You put on the Clouded Lens, and suddenly, you can see further than ever before...)"

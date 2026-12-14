@@ -18,6 +18,15 @@ var lflags := {}
 func next_impulse() -> void:
 	_self_impulse.emit()
 
+func apply(new_script: Script) -> void:
+	var backup_textbox_scene := default_textbox_scene
+	var backup_option_box_scene := default_option_box_scene
+	var backup_pause_unpause := pause_unpause
+	set_script(new_script)
+	default_textbox_scene = backup_textbox_scene
+	default_option_box_scene = backup_option_box_scene
+	pause_unpause = backup_pause_unpause
+
 func script() -> void:
 	await txt("PLACEHOLDER_1")
 	await txt("PLACEHOLDER_2")

@@ -1,6 +1,7 @@
 extends ReferenceRect
 
 const SPEED := 48.
+const CHUNK_RELOAD_PAUSE := 0.01
 
 @export var start_at_bottom := false
 @export var multichunk_range: ReferenceRect
@@ -11,6 +12,7 @@ const SPEED := 48.
 @onready var platform: AnimatableBody2D = $UpDownIcePlatform
 @onready var sprite: Sprite2D = $Sprite2D
 var cycle: Tween
+var chunk_reload_pause := 0.
 
 
 func _ready() -> void:
@@ -18,6 +20,7 @@ func _ready() -> void:
 	Global.multichunk_loaded.connect(Util.on_multichunk_callable(chunk, on_chunk_load))
 
 func on_chunk_load(cx: int, cy: int) -> void:
+	chunk_reload_pause = CHUNK_RELOAD_PAUSE
 	if multichunk_range != null and Global.camera.get("is_multichunk"):
 		top_y = multichunk_range.global_position.y
 		bottom_y = multichunk_range.global_position.y + multichunk_range.size.y
@@ -37,5 +40,8 @@ func on_chunk_load(cx: int, cy: int) -> void:
 		cycle.kill()
 		cycle = null
 
-func _physics_process(_delta: float) -> void:
-	sprite.global_position = platform.global_position
+func _physics_process(delta: float) -> void:
+	if chunk_reload_pause <= 0:
+		sprite.global_position = platform.global_position
+	else:
+		chunk_reload_pause -= delta

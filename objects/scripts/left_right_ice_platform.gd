@@ -28,6 +28,7 @@ func _physics_process(delta: float) -> void:
 func on_chunk_load(cx: int, cy: int) -> void:
 	global_position = load_pos
 	moving_right = load_moving
+	velocity = Vector2.ZERO
 	if Vector2i(cx, cy) == load_chunk:
 		process_mode = Node.PROCESS_MODE_INHERIT
 	else:

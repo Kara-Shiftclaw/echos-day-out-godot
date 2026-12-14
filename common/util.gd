@@ -21,7 +21,7 @@ static func outside_bounds_in_direction(moving_right: bool, bounds: Rect2, left:
 	return (!bounds.has_point(right_pos)) if moving_right else (!bounds.has_point(left_pos))
 
 static func chunk_of(global_position: Vector2) -> Vector2i:
-	return Vector2i(global_position / Vector2(ROOM_SIZE, ROOM_SIZE))
+	return Vector2i(floori(global_position.x / Util.ROOM_SIZE), floori(global_position.y / Util.ROOM_SIZE))
 
 static func other_is_right(this: Node2D, other: Node2D) -> bool:
 	return other.global_position.x > this.global_position.x
@@ -42,11 +42,12 @@ static func deserialize(dict: Dictionary, empty_obj: Object) -> void:
 
 static func on_multichunk_callable(chunk: Vector2i, on_chunk: Callable) -> Callable:
 	return func(multichunk: Array[Vector2i]):
-		for loaded_chunk in multichunk:
-			if loaded_chunk == chunk:
-				on_chunk.call(loaded_chunk.x, loaded_chunk.y)
-				return
-		on_chunk.call(-999, -999)
+		if on_chunk.get_object() != null:
+			for loaded_chunk in multichunk:
+				if loaded_chunk == chunk:
+					on_chunk.call(loaded_chunk.x, loaded_chunk.y)
+					return
+			on_chunk.call(-999, -999)
 
 static func calculate_quadratic_jump(x_offset: float, max_height: float, duration_to_even: float) -> QuadraticJump:
 	var x_velocity := x_offset / duration_to_even
