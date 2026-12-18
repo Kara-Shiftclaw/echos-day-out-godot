@@ -50,7 +50,7 @@ func perform_stage_transition(stage_transition: StageTransition, new_chunk: Vect
 	var jumping_up := new_chunk.y == chunk.y - 1
 	
 	var transition := Echo.DeathScreen.instantiate()
-	add_child(transition)
+	Global.add_camera_child(transition)
 	transition.halfway.connect(func():
 		Global.load_new_stage(stage_transition.other_stage, new_world_offset, transition_chunk_offset, other_transition_path, jumping_up)
 		Global.can_pause = true
