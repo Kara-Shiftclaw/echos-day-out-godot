@@ -1,0 +1,117 @@
+@tool
+extends EditorDock
+
+@onready var frame_display: Sprite2D = $SubViewportDisplay/FrameDisplay
+@onready var selection: EditorSelection = EditorInterface.get_selection()
+@onready var set_origin_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin
+@onready var draw_bounds_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds
+@onready var frame_selector: MenuButton = $SubViewportDisplay/OptionsPanel/OptionsHBox/FrameSelector
+
+@onready var draw_bounds_full_display: Sprite2D = $SubViewportDisplay/FrameDisplay/DrawBoundsFullDisplay
+@onready var draw_bounds_rect: ReferenceRect = $SubViewportDisplay/FrameDisplay/DrawBoundsRect
+
+var dragging := false
+var editing_mouse_down := false
+var draw_bounds_origin := Vector2i.ZERO
+var has_mouse := false
+var frame_holder: PaperFrameHolder = null:
+	set(value):
+		frame_holder = value
+		sync_frame_holder()
+var editing_frame_id: int:
+	set(value):
+		editing_frame_id = value
+		sync_editing_frame_id()
+
+func _input(event: InputEvent) -> void:
+	if has_mouse and frame_holder != null:
+		if event is InputEventMouseButton:
+			var mb_event := event as InputEventMouseButton
+			var factor := mb_event.factor if mb_event.factor != 0 else 1.
+			if mb_event.button_index == MOUSE_BUTTON_WHEEL_UP:
+				frame_display.scale += frame_display.scale * 0.1 * factor
+			elif mb_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				frame_display.scale -= frame_display.scale * 0.1 * factor
+			elif mb_event.button_index == MOUSE_BUTTON_MIDDLE:
+				dragging = mb_event.pressed
+			elif mb_event.button_index == MOUSE_BUTTON_LEFT:
+				editing_mouse_down = mb_event.pressed
+				if editing_mouse_down:
+					var relative_mouse_pos := frame_display.get_local_mouse_position()
+					var cur_frame := frame_holder.frames[editing_frame_id]
+					draw_bounds_origin = relative_mouse_pos.round() as Vector2i
+					update_draw_bounds(cur_frame, Vector2i.ZERO)
+		elif event is InputEventMouseMotion:
+			if dragging:
+				var mm_event := event as InputEventMouseMotion
+				frame_display.position += mm_event.relative
+			elif editing_mouse_down:
+				var relative_mouse_pos := frame_display.get_local_mouse_position()
+				var draw_offset := relative_mouse_pos.round() as Vector2i - draw_bounds_origin
+				var cur_frame := frame_holder.frames[editing_frame_id]
+				update_draw_bounds(cur_frame, draw_offset)
+
+func _ready() -> void:
+	selection.selection_changed.connect(on_selection_changed)
+	frame_selector.get_popup().id_pressed.connect(func(id: int) -> void:
+		self.editing_frame_id = id
+	)
+
+func on_selection_changed() -> void:
+	self.frame_holder = null
+	for selected in selection.get_selected_nodes():
+		if selected is PaperFrameHolder:
+			self.frame_holder = selected
+			return
+
+func on_mouse_entered() -> void:
+	has_mouse = true
+
+func on_mouse_exited() -> void:
+	if !dragging:
+		has_mouse = false
+
+
+func update_draw_bounds(cur_frame: PaperFrame, draw_offset: Vector2i) -> void:
+	cur_frame.region_rect = Rect2i(draw_bounds_origin, draw_offset).abs()
+	frame_display.region_rect = cur_frame.region_rect
+	draw_bounds_rect.position = cur_frame.region_rect.position
+	draw_bounds_rect.size = cur_frame.region_rect.size
+	frame_display.offset = cur_frame.region_rect.position
+	frame_holder.queue_redraw()
+
+func sync_frame_holder() -> void:
+	var valid_frame_holder := frame_holder != null
+	if is_node_ready():
+		var frame_selector_popup := frame_selector.get_popup()
+		frame_selector_popup.clear()
+		if valid_frame_holder:
+			frame_display.texture = frame_holder.root_texture
+			for frame in frame_holder.frames:
+				frame_selector_popup.add_item(frame.name)
+		else:
+			frame_display.texture = null
+		draw_bounds_full_display.texture = frame_display.texture
+	
+	if valid_frame_holder:
+		self.editing_frame_id = frame_holder.current_frame_id
+	else:
+		self.editing_frame_id = -1
+
+func sync_editing_frame_id() -> void:
+	var valid_editing_frame_id = editing_frame_id != -1
+	if is_node_ready():
+		if valid_editing_frame_id:
+			var cur_frame := frame_holder.frames[editing_frame_id]
+			frame_selector.text = cur_frame.name
+			frame_display.region_rect = cur_frame.region_rect
+			if set_origin_button.button_pressed:
+				draw_bounds_full_display.hide()
+				draw_bounds_rect.hide()
+			elif draw_bounds_button.button_pressed:
+				draw_bounds_full_display.show()
+				draw_bounds_rect.show()
+				draw_bounds_rect.position = cur_frame.region_rect.position
+				draw_bounds_rect.size = cur_frame.region_rect.size
+		else:
+			draw_bounds_rect.hide()

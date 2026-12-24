@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cu1fo10ploisk"]
+
+[ext_resource type="Script" uid="uid://djhm4fktirgk7" path="res://addons/paper_doll/editor/paper_doll_editor.gd" id="1_8dqbw"]
+[ext_resource type="Texture2D" uid="uid://7iwil56v13e1" path="res://addons/paper_doll/icons/Add.svg" id="2_voxdq"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_8dqbw"]
+
+[node name="PaperDollEditor" type="EditorDock" unique_id=1040834443]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 2
+title = "Paper Doll"
+transient = true
+default_slot = 8
+available_layouts = 6
+script = ExtResource("1_8dqbw")
+
+[node name="SubViewportDisplay" type="ColorRect" parent="." unique_id=830129181]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OptionsPanel" type="PanelContainer" parent="SubViewportDisplay" unique_id=1336130437]
+z_index = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="OptionsHBox" type="HBoxContainer" parent="SubViewportDisplay/OptionsPanel" unique_id=1123245877]
+layout_mode = 2
+
+[node name="SetOrigin" type="Button" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=1900208146]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_8dqbw")
+text = "Set Origin"
+
+[node name="DrawBounds" type="Button" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=1956588404]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_8dqbw")
+text = "Draw Bounds"
+
+[node name="FrameSelector" type="MenuButton" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=782434858]
+layout_mode = 2
+text = "default"
+
+[node name="AddFrame" type="Button" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=1855048043]
+layout_mode = 2
+icon = ExtResource("2_voxdq")
+
+[node name="FrameDisplay" type="Sprite2D" parent="SubViewportDisplay" unique_id=683206023]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(20, 4, 11, 10)
+
+[node name="DrawBoundsFullDisplay" type="Sprite2D" parent="SubViewportDisplay/FrameDisplay" unique_id=1584128286]
+self_modulate = Color(0.6, 0.6, 0.6, 1)
+show_behind_parent = true
+texture_filter = 1
+centered = false
+
+[node name="DrawBoundsRect" type="ReferenceRect" parent="SubViewportDisplay/FrameDisplay" unique_id=228691624]
+visible = false
+offset_left = 20.0
+offset_top = 4.0
+offset_right = 31.0
+offset_bottom = 14.0
+mouse_filter = 2
+editor_only = false
+
+[connection signal="mouse_entered" from="SubViewportDisplay" to="." method="on_mouse_entered"]
+[connection signal="mouse_exited" from="SubViewportDisplay" to="." method="on_mouse_exited"]
+[connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin" to="." method="sync_editing_frame_id"]
+[connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds" to="." method="sync_editing_frame_id"]
