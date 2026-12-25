@@ -17,6 +17,7 @@ func _disable_plugin() -> void:
 
 func _enter_tree() -> void:
 	dock = preload("res://addons/paper_doll/editor/paper_doll_editor.tscn").instantiate()
+	dock.plugin = self
 	add_dock(dock)
 
 

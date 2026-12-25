@@ -52,7 +52,7 @@ size = Vector2(11, 8)
 [sub_resource type="Resource" id="Resource_ysrec"]
 script = ExtResource("15_qpj3k")
 name = "default"
-region_rect = Rect2i(9, 2, 19, 13)
+region_rect = Rect2i(0, 0, 32, 15)
 
 [node name="Test" type="Node2D" unique_id=1274421980]
 script = SubResource("GDScript_ti1c1")

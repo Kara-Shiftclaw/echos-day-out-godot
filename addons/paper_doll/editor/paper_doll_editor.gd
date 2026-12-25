@@ -22,6 +22,7 @@ var editing_frame_id: int:
 	set(value):
 		editing_frame_id = value
 		sync_editing_frame_id()
+var plugin: EditorPlugin
 
 func _input(event: InputEvent) -> void:
 	if has_mouse and frame_holder != null:
@@ -40,7 +41,7 @@ func _input(event: InputEvent) -> void:
 					var relative_mouse_pos := frame_display.get_local_mouse_position()
 					var cur_frame := frame_holder.frames[editing_frame_id]
 					draw_bounds_origin = relative_mouse_pos.round() as Vector2i
-					update_draw_bounds(cur_frame, Vector2i.ZERO)
+					update_draw_bounds(cur_frame, Vector2i.ZERO, true)
 		elif event is InputEventMouseMotion:
 			if dragging:
 				var mm_event := event as InputEventMouseMotion
@@ -49,7 +50,7 @@ func _input(event: InputEvent) -> void:
 				var relative_mouse_pos := frame_display.get_local_mouse_position()
 				var draw_offset := relative_mouse_pos.round() as Vector2i - draw_bounds_origin
 				var cur_frame := frame_holder.frames[editing_frame_id]
-				update_draw_bounds(cur_frame, draw_offset)
+				update_draw_bounds(cur_frame, draw_offset, false)
 
 func _ready() -> void:
 	selection.selection_changed.connect(on_selection_changed)
@@ -72,13 +73,24 @@ func on_mouse_exited() -> void:
 		has_mouse = false
 
 
-func update_draw_bounds(cur_frame: PaperFrame, draw_offset: Vector2i) -> void:
-	cur_frame.region_rect = Rect2i(draw_bounds_origin, draw_offset).abs()
-	frame_display.region_rect = cur_frame.region_rect
-	draw_bounds_rect.position = cur_frame.region_rect.position
-	draw_bounds_rect.size = cur_frame.region_rect.size
-	frame_display.offset = cur_frame.region_rect.position
-	frame_holder.queue_redraw()
+func update_draw_bounds(cur_frame: PaperFrame, draw_offset: Vector2i, new_action: bool) -> void:
+	var undo_redo := plugin.get_undo_redo()
+	undo_redo.create_action("Update bounds for frame \"{0}\"".format([cur_frame.name]),
+		UndoRedo.MERGE_DISABLE if new_action else UndoRedo.MERGE_ENDS)
+	undo_redo.add_undo_property(cur_frame, "region_rect", cur_frame.region_rect)
+	undo_redo.add_undo_property(frame_display, "region_rect", cur_frame.region_rect)
+	undo_redo.add_undo_property(draw_bounds_rect, "position", draw_bounds_rect.position)
+	undo_redo.add_undo_property(draw_bounds_rect, "size", draw_bounds_rect.size)
+	undo_redo.add_undo_property(frame_display, "offset", frame_display.offset)
+	undo_redo.add_undo_method(frame_holder, "queue_redraw")
+	var new_rect = Rect2i(draw_bounds_origin, draw_offset).abs()
+	undo_redo.add_do_property(cur_frame, "region_rect", new_rect)
+	undo_redo.add_do_property(frame_display, "region_rect", new_rect)
+	undo_redo.add_do_property(draw_bounds_rect, "position", new_rect.position)
+	undo_redo.add_do_property(draw_bounds_rect, "size", new_rect.size)
+	undo_redo.add_do_property(frame_display, "offset", new_rect.position)
+	undo_redo.add_do_method(frame_holder, "queue_redraw")
+	undo_redo.commit_action()
 
 func sync_frame_holder() -> void:
 	var valid_frame_holder := frame_holder != null
