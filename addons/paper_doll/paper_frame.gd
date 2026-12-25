@@ -7,7 +7,7 @@ extends Resource
 @export var origin: Vector2i
 
 
-func _init(name_: String) -> void:
+func _init(name_: String = "default") -> void:
 	name = name_
 
 static func extract_name(frame: PaperFrame) -> String:
