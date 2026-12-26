@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://djhm4fktirgk7" path="res://addons/paper_doll/editor/paper_doll_editor.gd" id="1_8dqbw"]
 [ext_resource type="Texture2D" uid="uid://7iwil56v13e1" path="res://addons/paper_doll/icons/Add.svg" id="2_voxdq"]
+[ext_resource type="Texture2D" uid="uid://ce58uvpppxrow" path="res://addons/paper_doll/icons/origin.svg" id="3_eu0fe"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_8dqbw"]
 
@@ -61,7 +62,7 @@ icon = ExtResource("2_voxdq")
 texture_filter = 1
 centered = false
 region_enabled = true
-region_rect = Rect2(20, 4, 11, 10)
+region_rect = Rect2(0, 0, 32, 15)
 
 [node name="DrawBoundsFullDisplay" type="Sprite2D" parent="SubViewportDisplay/FrameDisplay" unique_id=1584128286]
 self_modulate = Color(0.6, 0.6, 0.6, 1)
@@ -71,12 +72,15 @@ centered = false
 
 [node name="DrawBoundsRect" type="ReferenceRect" parent="SubViewportDisplay/FrameDisplay" unique_id=228691624]
 visible = false
-offset_left = 20.0
-offset_top = 4.0
-offset_right = 31.0
-offset_bottom = 14.0
+offset_left = 43.0
+offset_top = 2.0
+offset_right = 58.0
+offset_bottom = 12.0
 mouse_filter = 2
 editor_only = false
+
+[node name="Origin" type="Sprite2D" parent="SubViewportDisplay/FrameDisplay" unique_id=333090081]
+texture = ExtResource("3_eu0fe")
 
 [connection signal="mouse_entered" from="SubViewportDisplay" to="." method="on_mouse_entered"]
 [connection signal="mouse_exited" from="SubViewportDisplay" to="." method="on_mouse_exited"]

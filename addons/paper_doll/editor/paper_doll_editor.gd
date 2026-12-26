@@ -9,6 +9,7 @@ extends EditorDock
 
 @onready var draw_bounds_full_display: Sprite2D = $SubViewportDisplay/FrameDisplay/DrawBoundsFullDisplay
 @onready var draw_bounds_rect: ReferenceRect = $SubViewportDisplay/FrameDisplay/DrawBoundsRect
+@onready var origin_sprite: Sprite2D = $SubViewportDisplay/FrameDisplay/Origin
 
 var dragging := false
 var editing_mouse_down := false
@@ -31,8 +32,10 @@ func _input(event: InputEvent) -> void:
 			var factor := mb_event.factor if mb_event.factor != 0 else 1.
 			if mb_event.button_index == MOUSE_BUTTON_WHEEL_UP:
 				frame_display.scale += frame_display.scale * 0.1 * factor
+				origin_sprite.scale = Vector2(1. / frame_display.scale.x, 1. / frame_display.scale.y)
 			elif mb_event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				frame_display.scale -= frame_display.scale * 0.1 * factor
+				origin_sprite.scale = Vector2(1. / frame_display.scale.x, 1. / frame_display.scale.y)
 			elif mb_event.button_index == MOUSE_BUTTON_MIDDLE:
 				dragging = mb_event.pressed
 			elif mb_event.button_index == MOUSE_BUTTON_LEFT:
@@ -40,17 +43,25 @@ func _input(event: InputEvent) -> void:
 				if editing_mouse_down:
 					var relative_mouse_pos := frame_display.get_local_mouse_position()
 					var cur_frame := frame_holder.frames[editing_frame_id]
-					draw_bounds_origin = relative_mouse_pos.round() as Vector2i
-					update_draw_bounds(cur_frame, Vector2i.ZERO, true)
+					var mouse_pos_rounded := relative_mouse_pos.round() as Vector2i
+					if draw_bounds_button.button_pressed:
+						draw_bounds_origin = mouse_pos_rounded
+						update_draw_bounds(cur_frame, Vector2i.ZERO, true)
+					elif set_origin_button.button_pressed:
+						update_origin(cur_frame, mouse_pos_rounded, true)
 		elif event is InputEventMouseMotion:
 			if dragging:
 				var mm_event := event as InputEventMouseMotion
 				frame_display.position += mm_event.relative
 			elif editing_mouse_down:
 				var relative_mouse_pos := frame_display.get_local_mouse_position()
-				var draw_offset := relative_mouse_pos.round() as Vector2i - draw_bounds_origin
 				var cur_frame := frame_holder.frames[editing_frame_id]
-				update_draw_bounds(cur_frame, draw_offset, false)
+				var mouse_pos_rounded := relative_mouse_pos.round() as Vector2i
+				if draw_bounds_button.button_pressed:
+					var draw_offset := mouse_pos_rounded - draw_bounds_origin
+					update_draw_bounds(cur_frame, draw_offset, false)
+				else:
+					update_origin(cur_frame, mouse_pos_rounded, false)
 
 func _ready() -> void:
 	selection.selection_changed.connect(on_selection_changed)
@@ -92,6 +103,19 @@ func update_draw_bounds(cur_frame: PaperFrame, draw_offset: Vector2i, new_action
 	undo_redo.add_do_method(frame_holder, "queue_redraw")
 	undo_redo.commit_action()
 
+func update_origin(cur_frame: PaperFrame, position: Vector2i, new_action: bool) -> void:
+	var undo_redo := plugin.get_undo_redo()
+	undo_redo.create_action("Update origin for frame \"{0}\"".format([cur_frame.name]),
+		UndoRedo.MERGE_DISABLE if new_action else UndoRedo.MERGE_ENDS)
+	undo_redo.add_undo_property(cur_frame, "origin", cur_frame.origin)
+	undo_redo.add_undo_property(origin_sprite, "position", origin_sprite.position)
+	undo_redo.add_undo_method(frame_holder, "queue_redraw")
+	undo_redo.add_do_property(cur_frame, "origin", position)
+	undo_redo.add_do_property(origin_sprite, "position", position)
+	undo_redo.add_do_method(frame_holder, "queue_redraw")
+	undo_redo.commit_action()
+
+
 func sync_frame_holder() -> void:
 	var valid_frame_holder := frame_holder != null
 	if is_node_ready():
@@ -120,7 +144,10 @@ func sync_editing_frame_id() -> void:
 			if set_origin_button.button_pressed:
 				draw_bounds_full_display.hide()
 				draw_bounds_rect.hide()
+				origin_sprite.show()
+				origin_sprite.position = cur_frame.origin
 			elif draw_bounds_button.button_pressed:
+				origin_sprite.hide()
 				draw_bounds_full_display.show()
 				draw_bounds_rect.show()
 				draw_bounds_rect.position = cur_frame.region_rect.position

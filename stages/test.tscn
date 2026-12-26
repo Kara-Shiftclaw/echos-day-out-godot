@@ -53,6 +53,7 @@ size = Vector2(11, 8)
 script = ExtResource("15_qpj3k")
 name = "default"
 region_rect = Rect2i(0, 0, 32, 15)
+origin = Vector2i(18, 15)
 
 [node name="Test" type="Node2D" unique_id=1274421980]
 script = SubResource("GDScript_ti1c1")
@@ -188,7 +189,7 @@ transform = Transform2D(4, 0, 0, 4, 0, 0)
 [node name="HealthBar" parent="ScrollFix" unique_id=1241882947 instance=ExtResource("3_dp5ym")]
 
 [node name="PaperSprite2D" type="Node2D" parent="." unique_id=2060651886]
-position = Vector2(272, 160)
+position = Vector2(280, 176)
 script = ExtResource("14_ysrec")
 frames = Array[ExtResource("15_qpj3k")]([SubResource("Resource_ysrec")])
 root_texture = ExtResource("16_h1tn4")
