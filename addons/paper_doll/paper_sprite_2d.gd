@@ -8,5 +8,5 @@ func set_frame(frame_id: int) -> void:
 
 func _draw() -> void:
 	var frame := current_frame()
-	var draw_rect := Rect2(-frame.origin, frame.region_rect.size)
+	var draw_rect := Rect2(frame.region_rect.position - frame.origin, frame.region_rect.size)
 	draw_texture_rect_region(root_texture, draw_rect, frame.region_rect)
