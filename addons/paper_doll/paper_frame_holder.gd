@@ -10,7 +10,10 @@ signal frame_changed()
 @export var frames: Array[PaperFrame]
 var current_frame_id := 0:
 	set(value):
-		set_frame(value)
+		if value != current_frame_id and value >= 0 and value < frames.size():
+			current_frame_id = value
+			queue_redraw()
+			frame_changed.emit()
 var default_frame_id := 0
 
 @export var root_texture: Texture2D
@@ -34,10 +37,12 @@ func add_frame(frame: PaperFrame) -> void:
 	frames.append(frame)
 	notify_property_list_changed()
 
-func set_frame(frame_id: int) -> void:
-	if frame_id != current_frame_id and frame_id >= 0 and frame_id < frames.size():
-		current_frame_id = frame_id
-		frame_changed.emit()
+func erase_frame(frame: PaperFrame) -> void:
+	var index := frames.find(frame)
+	if current_frame_id >= index:
+		current_frame_id -= 1
+	frames.remove_at(index)
+	notify_property_list_changed()
 
 
 func _get_property_list() -> Array[Dictionary]:

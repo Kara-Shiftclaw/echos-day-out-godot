@@ -72,17 +72,39 @@ centered = false
 
 [node name="DrawBoundsRect" type="ReferenceRect" parent="SubViewportDisplay/FrameDisplay" unique_id=228691624]
 visible = false
-offset_left = 43.0
-offset_top = 2.0
-offset_right = 58.0
-offset_bottom = 12.0
+offset_right = 32.0
+offset_bottom = 15.0
 mouse_filter = 2
 editor_only = false
 
 [node name="Origin" type="Sprite2D" parent="SubViewportDisplay/FrameDisplay" unique_id=333090081]
+visible = false
 texture = ExtResource("3_eu0fe")
+
+[node name="AddFramePopup" type="PopupPanel" parent="." unique_id=1652147951]
+oversampling_override = 1.0
+size = Vector2i(258, 74)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AddFramePopup" unique_id=1747015435]
+custom_minimum_size = Vector2(250, 0)
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 254.0
+offset_bottom = 70.0
+
+[node name="LineEdit" type="LineEdit" parent="AddFramePopup/VBoxContainer" unique_id=1909681601]
+layout_mode = 2
+placeholder_text = "New Frame Name"
+
+[node name="Button" type="Button" parent="AddFramePopup/VBoxContainer" unique_id=1532083906]
+layout_mode = 2
+text = "Confirm"
 
 [connection signal="mouse_entered" from="SubViewportDisplay" to="." method="on_mouse_entered"]
 [connection signal="mouse_exited" from="SubViewportDisplay" to="." method="on_mouse_exited"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin" to="." method="sync_editing_frame_id"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds" to="." method="sync_editing_frame_id"]
+[connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/AddFrame" to="." method="on_add_frame_pressed"]
+[connection signal="text_changed" from="AddFramePopup/VBoxContainer/LineEdit" to="." method="on_add_frame_name_changed"]
+[connection signal="text_submitted" from="AddFramePopup/VBoxContainer/LineEdit" to="AddFramePopup/VBoxContainer/Button" method="grab_focus" unbinds=1]
+[connection signal="pressed" from="AddFramePopup/VBoxContainer/Button" to="." method="add_new_frame"]

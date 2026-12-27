@@ -10,6 +10,8 @@ extends EditorDock
 @onready var draw_bounds_full_display: Sprite2D = $SubViewportDisplay/FrameDisplay/DrawBoundsFullDisplay
 @onready var draw_bounds_rect: ReferenceRect = $SubViewportDisplay/FrameDisplay/DrawBoundsRect
 @onready var origin_sprite: Sprite2D = $SubViewportDisplay/FrameDisplay/Origin
+@onready var add_frame_popup: PopupPanel = $AddFramePopup
+@onready var add_frame_name: LineEdit = $AddFramePopup/VBoxContainer/LineEdit
 
 var dragging := false
 var editing_mouse_down := false
@@ -68,6 +70,7 @@ func _ready() -> void:
 	frame_selector.get_popup().id_pressed.connect(func(id: int) -> void:
 		self.editing_frame_id = id
 	)
+	on_selection_changed()
 
 func on_selection_changed() -> void:
 	self.frame_holder = null
@@ -82,6 +85,23 @@ func on_mouse_entered() -> void:
 func on_mouse_exited() -> void:
 	if !dragging:
 		has_mouse = false
+
+func on_add_frame_pressed() -> void:
+	add_frame_popup.position = get_window().position as Vector2 + get_global_mouse_position()
+	add_frame_name.clear()
+	on_add_frame_name_changed("")
+	add_frame_popup.show()
+	add_frame_name.grab_focus()
+
+func on_add_frame_name_changed(new_name: String) -> void:
+	var add_frame_confirm_button: Button = $AddFramePopup/VBoxContainer/Button
+	var validation_errs := valid_new_frame_name(new_name)
+	if validation_errs.is_empty():
+		add_frame_confirm_button.disabled = false
+		add_frame_confirm_button.tooltip_text = "Add the frame name."
+	else:
+		add_frame_confirm_button.disabled = true
+		add_frame_confirm_button.tooltip_text = "\n".join(validation_errs)
 
 
 func update_draw_bounds(cur_frame: PaperFrame, draw_offset: Vector2i, new_action: bool) -> void:
@@ -115,6 +135,19 @@ func update_origin(cur_frame: PaperFrame, position: Vector2i, new_action: bool) 
 	undo_redo.add_do_method(frame_holder, "queue_redraw")
 	undo_redo.commit_action()
 
+func add_new_frame() -> void:
+	var frame_name := add_frame_name.text
+	var frame := PaperFrame.new(frame_name)
+	var frame_selector_popup := frame_selector.get_popup()
+	var projected_id := frame_holder.frames.size()
+	var undo_redo := plugin.get_undo_redo()
+	undo_redo.create_action("Add new frame \"{0}\"".format([frame_name]))
+	undo_redo.add_undo_method(frame_holder, "erase_frame", frame)
+	undo_redo.add_undo_method(frame_selector_popup, "remove_item", projected_id)
+	undo_redo.add_do_method(frame_holder, "add_frame", frame)
+	undo_redo.add_do_method(frame_selector_popup, "add_item", frame_name)
+	undo_redo.commit_action()
+	add_frame_popup.hide()
 
 func sync_frame_holder() -> void:
 	var valid_frame_holder := frame_holder != null
@@ -154,3 +187,13 @@ func sync_editing_frame_id() -> void:
 				draw_bounds_rect.size = cur_frame.region_rect.size
 		else:
 			draw_bounds_rect.hide()
+
+func valid_new_frame_name(new_frame_name: String) -> PackedStringArray:
+	if new_frame_name.is_empty():
+		return ["The new frame's name cannot be empty."]
+	if frame_holder == null:
+		return ["Select a Node that extends FrameHolder to add a new frame."]
+	for frame in frame_holder.frames:
+		if frame.name == new_frame_name:
+			return ["Frame name \"{0}\" is already taken.".format([new_frame_name])]
+	return []
