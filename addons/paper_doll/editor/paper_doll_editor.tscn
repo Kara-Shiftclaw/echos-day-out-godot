@@ -58,6 +58,10 @@ text = "default"
 layout_mode = 2
 icon = ExtResource("2_voxdq")
 
+[node name="SyncFrames" type="CheckBox" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=1550839967]
+layout_mode = 2
+text = "Sync Frames"
+
 [node name="FrameDisplay" type="Sprite2D" parent="SubViewportDisplay" unique_id=683206023]
 texture_filter = 1
 centered = false

@@ -6,6 +6,7 @@ extends EditorDock
 @onready var set_origin_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin
 @onready var draw_bounds_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds
 @onready var frame_selector: MenuButton = $SubViewportDisplay/OptionsPanel/OptionsHBox/FrameSelector
+@onready var sync_frames_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SyncFrames
 
 @onready var draw_bounds_full_display: Sprite2D = $SubViewportDisplay/FrameDisplay/DrawBoundsFullDisplay
 @onready var draw_bounds_rect: ReferenceRect = $SubViewportDisplay/FrameDisplay/DrawBoundsRect
@@ -69,6 +70,8 @@ func _ready() -> void:
 	selection.selection_changed.connect(on_selection_changed)
 	frame_selector.get_popup().id_pressed.connect(func(id: int) -> void:
 		self.editing_frame_id = id
+		if sync_frames_button.button_pressed and frame_holder != null:
+			frame_holder.current_frame_id = id
 	)
 	on_selection_changed()
 
