@@ -109,17 +109,11 @@ func update_draw_bounds(cur_frame: PaperFrame, draw_offset: Vector2i, new_action
 	undo_redo.create_action("Update bounds for frame \"{0}\"".format([cur_frame.name]),
 		UndoRedo.MERGE_DISABLE if new_action else UndoRedo.MERGE_ENDS)
 	undo_redo.add_undo_property(cur_frame, "region_rect", cur_frame.region_rect)
-	undo_redo.add_undo_property(frame_display, "region_rect", cur_frame.region_rect)
-	undo_redo.add_undo_property(draw_bounds_rect, "position", draw_bounds_rect.position)
-	undo_redo.add_undo_property(draw_bounds_rect, "size", draw_bounds_rect.size)
-	undo_redo.add_undo_property(frame_display, "offset", frame_display.offset)
+	undo_redo.add_undo_method(self, "sync_editing_frame_id")
 	undo_redo.add_undo_method(frame_holder, "queue_redraw")
 	var new_rect = Rect2i(draw_bounds_origin, draw_offset).abs()
 	undo_redo.add_do_property(cur_frame, "region_rect", new_rect)
-	undo_redo.add_do_property(frame_display, "region_rect", new_rect)
-	undo_redo.add_do_property(draw_bounds_rect, "position", new_rect.position)
-	undo_redo.add_do_property(draw_bounds_rect, "size", new_rect.size)
-	undo_redo.add_do_property(frame_display, "offset", new_rect.position)
+	undo_redo.add_do_method(self, "sync_editing_frame_id")
 	undo_redo.add_do_method(frame_holder, "queue_redraw")
 	undo_redo.commit_action()
 
@@ -128,10 +122,10 @@ func update_origin(cur_frame: PaperFrame, position: Vector2i, new_action: bool) 
 	undo_redo.create_action("Update origin for frame \"{0}\"".format([cur_frame.name]),
 		UndoRedo.MERGE_DISABLE if new_action else UndoRedo.MERGE_ENDS)
 	undo_redo.add_undo_property(cur_frame, "origin", cur_frame.origin)
-	undo_redo.add_undo_property(origin_sprite, "position", origin_sprite.position)
+	undo_redo.add_undo_method(self, "sync_editing_frame_id")
 	undo_redo.add_undo_method(frame_holder, "queue_redraw")
 	undo_redo.add_do_property(cur_frame, "origin", position)
-	undo_redo.add_do_property(origin_sprite, "position", position)
+	undo_redo.add_do_method(self, "sync_editing_frame_id")
 	undo_redo.add_do_method(frame_holder, "queue_redraw")
 	undo_redo.commit_action()
 
@@ -143,11 +137,13 @@ func add_new_frame() -> void:
 	var undo_redo := plugin.get_undo_redo()
 	undo_redo.create_action("Add new frame \"{0}\"".format([frame_name]))
 	undo_redo.add_undo_method(frame_holder, "erase_frame", frame)
-	undo_redo.add_undo_method(frame_selector_popup, "remove_item", projected_id)
+	undo_redo.add_undo_method(self, "sync_frame_holder")
 	undo_redo.add_do_method(frame_holder, "add_frame", frame)
-	undo_redo.add_do_method(frame_selector_popup, "add_item", frame_name)
+	undo_redo.add_do_property(frame_holder, "current_frame_id", projected_id)
+	undo_redo.add_do_method(self, "sync_frame_holder")
 	undo_redo.commit_action()
 	add_frame_popup.hide()
+
 
 func sync_frame_holder() -> void:
 	var valid_frame_holder := frame_holder != null
@@ -174,6 +170,7 @@ func sync_editing_frame_id() -> void:
 			var cur_frame := frame_holder.frames[editing_frame_id]
 			frame_selector.text = cur_frame.name
 			frame_display.region_rect = cur_frame.region_rect
+			frame_display.offset = cur_frame.region_rect.position
 			if set_origin_button.button_pressed:
 				draw_bounds_full_display.hide()
 				draw_bounds_rect.hide()

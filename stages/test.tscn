@@ -55,6 +55,11 @@ name = "default"
 region_rect = Rect2i(0, 0, 32, 15)
 origin = Vector2i(18, 15)
 
+[sub_resource type="Resource" id="Resource_qpj3k"]
+script = ExtResource("15_qpj3k")
+name = "f2"
+region_rect = Rect2i(32, 15, 13, 11)
+
 [node name="Test" type="Node2D" unique_id=1274421980]
 script = SubResource("GDScript_ti1c1")
 
@@ -191,7 +196,7 @@ transform = Transform2D(4, 0, 0, 4, 0, 0)
 [node name="PaperSprite2D" type="Node2D" parent="." unique_id=2060651886]
 position = Vector2(280, 176)
 script = ExtResource("14_ysrec")
-frames = Array[ExtResource("15_qpj3k")]([SubResource("Resource_ysrec")])
+frames = Array[ExtResource("15_qpj3k")]([SubResource("Resource_ysrec"), SubResource("Resource_qpj3k")])
 root_texture = ExtResource("16_h1tn4")
 current_frame_id = 0
 default_frame_id = 0

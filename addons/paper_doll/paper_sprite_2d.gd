@@ -2,9 +2,8 @@
 class_name PaperSprite2D
 extends PaperFrameHolder
 
-func set_frame(frame_id: int) -> void:
+func on_set_frame(_frame_id: int) -> void:
 	queue_redraw()
-	super(frame_id)
 
 func _draw() -> void:
 	var frame := current_frame()

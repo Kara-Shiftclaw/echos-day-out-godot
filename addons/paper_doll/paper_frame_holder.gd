@@ -11,6 +11,7 @@ signal frame_changed()
 var current_frame_id := 0:
 	set(value):
 		if value != current_frame_id and value >= 0 and value < frames.size():
+			on_set_frame(value)
 			current_frame_id = value
 			queue_redraw()
 			frame_changed.emit()
@@ -43,6 +44,9 @@ func erase_frame(frame: PaperFrame) -> void:
 		current_frame_id -= 1
 	frames.remove_at(index)
 	notify_property_list_changed()
+
+func on_set_frame(new_frame: int) -> void:
+	pass
 
 
 func _get_property_list() -> Array[Dictionary]:
