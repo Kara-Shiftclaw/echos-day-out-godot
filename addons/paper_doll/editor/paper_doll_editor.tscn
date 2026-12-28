@@ -186,6 +186,7 @@ rounded = true
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds" to="." method="sync_editing_frame_id"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/AddFrame" to="." method="on_add_frame_pressed"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/RemoveFrame" to="." method="remove_frame"]
+[connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/SyncFrames" to="." method="sync_hotkey_buttons"]
 [connection signal="text_changed" from="AddFramePopup/VBoxContainer/LineEdit" to="." method="on_add_frame_name_changed"]
 [connection signal="text_submitted" from="AddFramePopup/VBoxContainer/LineEdit" to="AddFramePopup/VBoxContainer/Button" method="grab_focus" unbinds=1]
 [connection signal="pressed" from="AddFramePopup/VBoxContainer/Button" to="." method="add_new_frame"]

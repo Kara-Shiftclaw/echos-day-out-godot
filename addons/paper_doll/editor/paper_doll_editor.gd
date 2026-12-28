@@ -8,6 +8,12 @@ extends EditorDock
 @onready var frame_selector: MenuButton = $SubViewportDisplay/OptionsPanel/OptionsHBox/FrameSelector
 @onready var remove_frame_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/RemoveFrame
 @onready var sync_frames_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SyncFrames
+@onready var hotkey_buttons: Array[Button] = [
+	$SubViewportDisplay/FrameHotkeys/Hotkey1,
+	$SubViewportDisplay/FrameHotkeys/Hotkey2,
+	$SubViewportDisplay/FrameHotkeys/Hotkey3,
+	$SubViewportDisplay/FrameHotkeys/Hotkey4,
+]
 
 @onready var draw_bounds_full_display: Sprite2D = $SubViewportDisplay/FrameDisplay/DrawBoundsFullDisplay
 @onready var draw_bounds_rect: ReferenceRect = $SubViewportDisplay/FrameDisplay/DrawBoundsRect
@@ -222,6 +228,7 @@ func sync_editing_frame_id() -> void:
 				draw_bounds_rect.position = cur_frame.region_rect.position
 				draw_bounds_rect.size = cur_frame.region_rect.size
 			remove_frame_button.visible = editing_frame_id != frame_holder.default_frame_id
+			sync_hotkey_buttons()
 		else:
 			draw_bounds_rect.hide()
 
@@ -234,6 +241,24 @@ func valid_new_frame_name(new_frame_name: String) -> PackedStringArray:
 		if frame.name == new_frame_name:
 			return ["Frame name \"{0}\" is already taken.".format([new_frame_name])]
 	return []
+
+func sync_hotkey_buttons() -> void:
+	for i in range(4):
+		if sync_frames_button.button_pressed:
+			hotkey_buttons[i].show()
+			hotkey_buttons[i].text = get_hotkey_description(i)
+		else:
+			hotkey_buttons[i].hide()
+
+func get_hotkey_description(index: int) -> String:
+	var hotkey_button: String = ["Z", "X", "C", "V"][index]
+	var hotkey := hotkeys[index]
+	var hotkey_frame_id := hotkey.get_frame_id(editing_frame_id)
+	var hotkey_description := hotkey.describe()
+	var hotkey_frame_name := "Invalid Frame"
+	if frame_holder != null and hotkey_frame_id >= 0 and hotkey_frame_id < frame_holder.frames.size():
+		hotkey_frame_name = frame_holder.frames[hotkey_frame_id].name
+	return "{0}: {1} ({2})".format([hotkey_button, hotkey_frame_name, hotkey_description])
 
 
 class FrameHotkey:
@@ -251,3 +276,11 @@ class FrameHotkey:
 			return cur + value
 		else:
 			return value
+	
+	func describe() -> String:
+		if is_relative:
+			if value < 0:
+				return "frame - {0}".format([absi(value)])
+			else:
+				return "frame + {0}".format([value])
+		return "Frame #{0}".format([value])
