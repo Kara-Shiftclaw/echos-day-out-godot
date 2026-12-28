@@ -28,6 +28,12 @@ var editing_frame_id: int:
 		editing_frame_id = value
 		sync_editing_frame_id()
 var plugin: EditorPlugin
+var hotkeys: Array[FrameHotkey] = [
+	FrameHotkey.new(true, -2),
+	FrameHotkey.new(true, -1),
+	FrameHotkey.new(true, 1),
+	FrameHotkey.new(true, 2),
+]
 
 func _input(event: InputEvent) -> void:
 	if has_mouse and frame_holder != null:
@@ -66,6 +72,23 @@ func _input(event: InputEvent) -> void:
 					update_draw_bounds(cur_frame, draw_offset, false)
 				else:
 					update_origin(cur_frame, mouse_pos_rounded, false)
+		elif event is InputEventKey and frame_holder != null and sync_frames_button.pressed:
+			var key_event := event as InputEventKey
+			var hotkey: FrameHotkey = null
+			if key_event.keycode == KEY_Z:
+				hotkey = hotkeys[0]
+			if key_event.keycode == KEY_X:
+				hotkey = hotkeys[1]
+			if key_event.keycode == KEY_C:
+				hotkey = hotkeys[2]
+			if key_event.keycode == KEY_V:
+				hotkey = hotkeys[3]
+			
+			if hotkey != null:
+				if key_event.is_pressed():
+					frame_holder.current_frame_id = hotkey.get_frame_id(editing_frame_id)
+				else:
+					frame_holder.current_frame_id = editing_frame_id
 
 func _ready() -> void:
 	selection.selection_changed.connect(on_selection_changed)
@@ -211,3 +234,20 @@ func valid_new_frame_name(new_frame_name: String) -> PackedStringArray:
 		if frame.name == new_frame_name:
 			return ["Frame name \"{0}\" is already taken.".format([new_frame_name])]
 	return []
+
+
+class FrameHotkey:
+	extends RefCounted
+	
+	var is_relative: bool
+	var value: int
+	
+	func _init(is_relative_ := true, value_ := 0) -> void:
+		is_relative = is_relative_
+		value = value_
+	
+	func get_frame_id(cur: int) -> int:
+		if is_relative:
+			return cur + value
+		else:
+			return value

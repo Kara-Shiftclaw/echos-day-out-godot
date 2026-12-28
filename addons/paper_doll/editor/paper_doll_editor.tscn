@@ -7,6 +7,8 @@
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_8dqbw"]
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_xl52f"]
+
 [node name="PaperDollEditor" type="EditorDock" unique_id=1040834443]
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,6 +62,7 @@ layout_mode = 2
 icon = ExtResource("2_voxdq")
 
 [node name="RemoveFrame" type="Button" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=495664009]
+visible = false
 layout_mode = 2
 icon = ExtResource("3_ko06e")
 
@@ -90,6 +93,40 @@ editor_only = false
 visible = false
 texture = ExtResource("3_eu0fe")
 
+[node name="FrameHotkeys" type="VBoxContainer" parent="SubViewportDisplay" unique_id=209776775]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Hotkey1" type="Button" parent="SubViewportDisplay/FrameHotkeys" unique_id=1073713353]
+layout_mode = 2
+theme_type_variation = &"FlatButton"
+text = "Z: "
+alignment = 2
+
+[node name="Hotkey2" type="Button" parent="SubViewportDisplay/FrameHotkeys" unique_id=759782298]
+layout_mode = 2
+theme_type_variation = &"FlatButton"
+text = "X: "
+alignment = 2
+
+[node name="Hotkey3" type="Button" parent="SubViewportDisplay/FrameHotkeys" unique_id=546955904]
+layout_mode = 2
+theme_type_variation = &"FlatButton"
+text = "C: "
+alignment = 2
+
+[node name="Hotkey4" type="Button" parent="SubViewportDisplay/FrameHotkeys" unique_id=2749777]
+layout_mode = 2
+theme_type_variation = &"FlatButton"
+text = "V: "
+alignment = 2
+
 [node name="AddFramePopup" type="PopupPanel" parent="." unique_id=1652147951]
 oversampling_override = 1.0
 size = Vector2i(258, 74)
@@ -108,6 +145,40 @@ placeholder_text = "New Frame Name"
 [node name="Button" type="Button" parent="AddFramePopup/VBoxContainer" unique_id=1532083906]
 layout_mode = 2
 text = "Confirm"
+
+[node name="FrameHotkeyPopup" type="PopupPanel" parent="." unique_id=374061132]
+oversampling_override = 1.0
+size = Vector2i(247, 74)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FrameHotkeyPopup" unique_id=1036065874]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 243.0
+offset_bottom = 70.0
+
+[node name="RelativeFrame" type="HBoxContainer" parent="FrameHotkeyPopup/VBoxContainer" unique_id=50215568]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="FrameHotkeyPopup/VBoxContainer/RelativeFrame" unique_id=1075509637]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_xl52f")
+text = "Relative Frame "
+
+[node name="LineEdit" type="SpinBox" parent="FrameHotkeyPopup/VBoxContainer/RelativeFrame" unique_id=795354518]
+layout_mode = 2
+rounded = true
+
+[node name="SpecificFrame" type="HBoxContainer" parent="FrameHotkeyPopup/VBoxContainer" unique_id=1653920441]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="FrameHotkeyPopup/VBoxContainer/SpecificFrame" unique_id=1443636622]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_xl52f")
+text = "Specific Frame "
+
+[node name="LineEdit" type="SpinBox" parent="FrameHotkeyPopup/VBoxContainer/SpecificFrame" unique_id=2028939657]
+layout_mode = 2
+rounded = true
 
 [connection signal="mouse_entered" from="SubViewportDisplay" to="." method="on_mouse_entered"]
 [connection signal="mouse_exited" from="SubViewportDisplay" to="." method="on_mouse_exited"]
