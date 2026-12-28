@@ -38,12 +38,24 @@ func add_frame(frame: PaperFrame) -> void:
 	frames.append(frame)
 	notify_property_list_changed()
 
-func erase_frame(frame: PaperFrame) -> void:
-	var index := frames.find(frame)
+func insert_frame(frame: PaperFrame, index: int) -> void:
+	frames.insert(index, frame)
+	if current_frame_id >= index:
+		current_frame_id += 1
+	notify_property_list_changed()
+
+func find_frame(frame: PaperFrame) -> int:
+	return frames.find(frame)
+
+func remove_frame(index: int) -> void:
 	if current_frame_id >= index:
 		current_frame_id -= 1
 	frames.remove_at(index)
 	notify_property_list_changed()
+
+func erase_frame(frame: PaperFrame) -> void:
+	var index := find_frame(frame)
+	remove_frame(index)
 
 func on_set_frame(new_frame: int) -> void:
 	pass

@@ -6,6 +6,7 @@ extends EditorDock
 @onready var set_origin_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin
 @onready var draw_bounds_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds
 @onready var frame_selector: MenuButton = $SubViewportDisplay/OptionsPanel/OptionsHBox/FrameSelector
+@onready var remove_frame_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/RemoveFrame
 @onready var sync_frames_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SyncFrames
 
 @onready var draw_bounds_full_display: Sprite2D = $SubViewportDisplay/FrameDisplay/DrawBoundsFullDisplay
@@ -147,6 +148,17 @@ func add_new_frame() -> void:
 	undo_redo.commit_action()
 	add_frame_popup.hide()
 
+func remove_frame() -> void:
+	var removal_id := editing_frame_id
+	var frame := frame_holder.frames[removal_id]
+	var undo_redo := plugin.get_undo_redo()
+	undo_redo.create_action("Remove frame \"{0}\"".format([frame.name]))
+	undo_redo.add_undo_method(frame_holder, "insert_frame", frame, removal_id)
+	undo_redo.add_undo_method(self, "sync_frame_holder")
+	undo_redo.add_do_method(frame_holder, "remove_frame", removal_id)
+	undo_redo.add_do_method(self, "sync_frame_holder")
+	undo_redo.commit_action()
+
 
 func sync_frame_holder() -> void:
 	var valid_frame_holder := frame_holder != null
@@ -159,6 +171,7 @@ func sync_frame_holder() -> void:
 				frame_selector_popup.add_item(frame.name)
 		else:
 			frame_display.texture = null
+			remove_frame_button.hide()
 		draw_bounds_full_display.texture = frame_display.texture
 	
 	if valid_frame_holder:
@@ -185,6 +198,7 @@ func sync_editing_frame_id() -> void:
 				draw_bounds_rect.show()
 				draw_bounds_rect.position = cur_frame.region_rect.position
 				draw_bounds_rect.size = cur_frame.region_rect.size
+			remove_frame_button.visible = editing_frame_id != frame_holder.default_frame_id
 		else:
 			draw_bounds_rect.hide()
 

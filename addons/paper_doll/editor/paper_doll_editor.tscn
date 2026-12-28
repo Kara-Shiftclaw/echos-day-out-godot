@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://djhm4fktirgk7" path="res://addons/paper_doll/editor/paper_doll_editor.gd" id="1_8dqbw"]
 [ext_resource type="Texture2D" uid="uid://7iwil56v13e1" path="res://addons/paper_doll/icons/Add.svg" id="2_voxdq"]
 [ext_resource type="Texture2D" uid="uid://ce58uvpppxrow" path="res://addons/paper_doll/icons/origin.svg" id="3_eu0fe"]
+[ext_resource type="Texture2D" uid="uid://iq6i2gc5fa40" path="res://addons/paper_doll/icons/Remove.svg" id="3_ko06e"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_8dqbw"]
 
@@ -58,6 +59,10 @@ text = "default"
 layout_mode = 2
 icon = ExtResource("2_voxdq")
 
+[node name="RemoveFrame" type="Button" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=495664009]
+layout_mode = 2
+icon = ExtResource("3_ko06e")
+
 [node name="SyncFrames" type="CheckBox" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=1550839967]
 layout_mode = 2
 text = "Sync Frames"
@@ -109,6 +114,7 @@ text = "Confirm"
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin" to="." method="sync_editing_frame_id"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds" to="." method="sync_editing_frame_id"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/AddFrame" to="." method="on_add_frame_pressed"]
+[connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/RemoveFrame" to="." method="remove_frame"]
 [connection signal="text_changed" from="AddFramePopup/VBoxContainer/LineEdit" to="." method="on_add_frame_name_changed"]
 [connection signal="text_submitted" from="AddFramePopup/VBoxContainer/LineEdit" to="AddFramePopup/VBoxContainer/Button" method="grab_focus" unbinds=1]
 [connection signal="pressed" from="AddFramePopup/VBoxContainer/Button" to="." method="add_new_frame"]
