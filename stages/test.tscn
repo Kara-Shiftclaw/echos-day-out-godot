@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bg5og54bnldlr" path="res://objects/left_right_ice_platform.tscn" id="13_o6iek"]
 [ext_resource type="Script" uid="uid://boalyjcanty17" path="res://addons/paper_doll/paper_sprite_2d.gd" id="14_ysrec"]
 [ext_resource type="Script" uid="uid://d75h2cdbjdne" path="res://addons/paper_doll/paper_frame.gd" id="15_qpj3k"]
-[ext_resource type="Texture2D" uid="uid://whu3xqsjq22i" path="res://assets/gfx/pyrite_supplemental.png" id="16_h1tn4"]
+[ext_resource type="Texture2D" uid="uid://bl05q7xprnnm5" path="res://assets/gfx/prototype/plume.png" id="16_ysrec"]
 
 [sub_resource type="GDScript" id="GDScript_ti1c1"]
 script/source = "extends Node2D
@@ -204,7 +204,9 @@ transform = Transform2D(4, 0, 0, 4, 0, 0)
 position = Vector2(280, 176)
 script = ExtResource("14_ysrec")
 frames = Array[ExtResource("15_qpj3k")]([SubResource("Resource_ysrec"), SubResource("Resource_qpj3k"), SubResource("Resource_h1tn4")])
-root_texture = ExtResource("16_h1tn4")
+root_texture = ExtResource("16_ysrec")
+outline_mapped_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+hard_outline_overlay_color = Color(0.3882353, 0.10980392, 0.3137255, 1)
 current_frame_id = 0
 default_frame_id = 0
 metadata/_custom_type_script = "uid://boalyjcanty17"
