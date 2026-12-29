@@ -104,24 +104,28 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="Hotkey1" type="Button" parent="SubViewportDisplay/FrameHotkeys" unique_id=1073713353]
+visible = false
 layout_mode = 2
 theme_type_variation = &"FlatButton"
 text = "Z: "
 alignment = 2
 
 [node name="Hotkey2" type="Button" parent="SubViewportDisplay/FrameHotkeys" unique_id=759782298]
+visible = false
 layout_mode = 2
 theme_type_variation = &"FlatButton"
 text = "X: "
 alignment = 2
 
 [node name="Hotkey3" type="Button" parent="SubViewportDisplay/FrameHotkeys" unique_id=546955904]
+visible = false
 layout_mode = 2
 theme_type_variation = &"FlatButton"
 text = "C: "
 alignment = 2
 
 [node name="Hotkey4" type="Button" parent="SubViewportDisplay/FrameHotkeys" unique_id=2749777]
+visible = false
 layout_mode = 2
 theme_type_variation = &"FlatButton"
 text = "V: "
@@ -164,8 +168,9 @@ layout_mode = 2
 button_group = SubResource("ButtonGroup_xl52f")
 text = "Relative Frame "
 
-[node name="LineEdit" type="SpinBox" parent="FrameHotkeyPopup/VBoxContainer/RelativeFrame" unique_id=795354518]
+[node name="Value" type="SpinBox" parent="FrameHotkeyPopup/VBoxContainer/RelativeFrame" unique_id=795354518]
 layout_mode = 2
+min_value = -100.0
 rounded = true
 
 [node name="SpecificFrame" type="HBoxContainer" parent="FrameHotkeyPopup/VBoxContainer" unique_id=1653920441]
@@ -176,9 +181,8 @@ layout_mode = 2
 button_group = SubResource("ButtonGroup_xl52f")
 text = "Specific Frame "
 
-[node name="LineEdit" type="SpinBox" parent="FrameHotkeyPopup/VBoxContainer/SpecificFrame" unique_id=2028939657]
+[node name="Value" type="OptionButton" parent="FrameHotkeyPopup/VBoxContainer/SpecificFrame" unique_id=664394393]
 layout_mode = 2
-rounded = true
 
 [connection signal="mouse_entered" from="SubViewportDisplay" to="." method="on_mouse_entered"]
 [connection signal="mouse_exited" from="SubViewportDisplay" to="." method="on_mouse_exited"]
@@ -187,6 +191,14 @@ rounded = true
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/AddFrame" to="." method="on_add_frame_pressed"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/RemoveFrame" to="." method="remove_frame"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/SyncFrames" to="." method="sync_hotkey_buttons"]
+[connection signal="pressed" from="SubViewportDisplay/FrameHotkeys/Hotkey1" to="." method="on_hotkey_description_clicked" binds= [0]]
+[connection signal="pressed" from="SubViewportDisplay/FrameHotkeys/Hotkey2" to="." method="on_hotkey_description_clicked" binds= [1]]
+[connection signal="pressed" from="SubViewportDisplay/FrameHotkeys/Hotkey3" to="." method="on_hotkey_description_clicked" binds= [2]]
+[connection signal="pressed" from="SubViewportDisplay/FrameHotkeys/Hotkey4" to="." method="on_hotkey_description_clicked" binds= [3]]
 [connection signal="text_changed" from="AddFramePopup/VBoxContainer/LineEdit" to="." method="on_add_frame_name_changed"]
 [connection signal="text_submitted" from="AddFramePopup/VBoxContainer/LineEdit" to="AddFramePopup/VBoxContainer/Button" method="grab_focus" unbinds=1]
 [connection signal="pressed" from="AddFramePopup/VBoxContainer/Button" to="." method="add_new_frame"]
+[connection signal="pressed" from="FrameHotkeyPopup/VBoxContainer/RelativeFrame/CheckBox" to="." method="hotkey_edit_relative_checked"]
+[connection signal="value_changed" from="FrameHotkeyPopup/VBoxContainer/RelativeFrame/Value" to="." method="hotkey_relative_value_updated"]
+[connection signal="pressed" from="FrameHotkeyPopup/VBoxContainer/SpecificFrame/CheckBox" to="." method="hotkey_edit_specific_checked"]
+[connection signal="item_selected" from="FrameHotkeyPopup/VBoxContainer/SpecificFrame/Value" to="." method="hotkey_specific_value_updated"]

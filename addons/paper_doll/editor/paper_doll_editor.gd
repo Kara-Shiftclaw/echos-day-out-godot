@@ -20,6 +20,11 @@ extends EditorDock
 @onready var origin_sprite: Sprite2D = $SubViewportDisplay/FrameDisplay/Origin
 @onready var add_frame_popup: PopupPanel = $AddFramePopup
 @onready var add_frame_name: LineEdit = $AddFramePopup/VBoxContainer/LineEdit
+@onready var hotkey_popup: PopupPanel = $FrameHotkeyPopup
+@onready var hotkey_relative_check: Button = $FrameHotkeyPopup/VBoxContainer/RelativeFrame/CheckBox
+@onready var hotkey_relative_value: SpinBox = $FrameHotkeyPopup/VBoxContainer/RelativeFrame/Value
+@onready var hotkey_specific_check: Button = $FrameHotkeyPopup/VBoxContainer/SpecificFrame/CheckBox
+@onready var hotkey_specific_value: OptionButton = $FrameHotkeyPopup/VBoxContainer/SpecificFrame/Value
 
 var dragging := false
 var editing_mouse_down := false
@@ -40,6 +45,7 @@ var hotkeys: Array[FrameHotkey] = [
 	FrameHotkey.new(true, 1),
 	FrameHotkey.new(true, 2),
 ]
+var editing_hotkey: FrameHotkey
 
 func _input(event: InputEvent) -> void:
 	if has_mouse and frame_holder != null:
@@ -135,6 +141,59 @@ func on_add_frame_name_changed(new_name: String) -> void:
 	else:
 		add_frame_confirm_button.disabled = true
 		add_frame_confirm_button.tooltip_text = "\n".join(validation_errs)
+
+func on_hotkey_description_clicked(index: int) -> void:
+	var hotkey := hotkeys[index]
+	hotkey_specific_value.clear()
+	if frame_holder != null:
+		for frame in frame_holder.frames:
+			hotkey_specific_value.add_item(frame.name)
+	
+	if hotkey.is_relative:
+		hotkey_relative_check.button_pressed = true
+		hotkey_relative_value.value = hotkey.value
+		hotkey_relative_value.editable = true
+		hotkey_specific_value.selected = -1
+		hotkey_specific_value.disabled = true
+	else:
+		hotkey_specific_check.button_pressed = true
+		if frame_holder != null and hotkey.value < frame_holder.frames.size():
+			hotkey_specific_value.selected = hotkey.value
+		hotkey_specific_value.disabled = false
+		hotkey_relative_value.value = 0
+		hotkey_relative_value.editable = false
+	
+	editing_hotkey = hotkey
+	hotkey_popup.position = get_window().position as Vector2 + get_global_mouse_position()
+	hotkey_popup.show()
+
+
+func hotkey_edit_relative_checked() -> void:
+	if editing_hotkey != null:
+		hotkey_relative_value.editable = true
+		hotkey_specific_value.disabled = true
+		editing_hotkey.is_relative = true
+		editing_hotkey.value = hotkey_relative_value.value
+		sync_editing_frame_id()
+
+func hotkey_edit_specific_checked() -> void:
+	if editing_hotkey != null:
+		hotkey_specific_value.disabled = false
+		hotkey_relative_value.editable = false
+		editing_hotkey.is_relative = false
+		editing_hotkey.value = hotkey_specific_value.selected
+		sync_editing_frame_id()
+
+func hotkey_relative_value_updated(value: float) -> void:
+	var rounded := roundi(value)
+	if editing_hotkey != null and editing_hotkey.is_relative:
+		editing_hotkey.value = rounded
+		sync_editing_frame_id()
+
+func hotkey_specific_value_updated(value: int) -> void:
+	if editing_hotkey != null and !editing_hotkey.is_relative:
+		editing_hotkey.value = value
+		sync_editing_frame_id()
 
 
 func update_draw_bounds(cur_frame: PaperFrame, draw_offset: Vector2i, new_action: bool) -> void:
