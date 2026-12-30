@@ -40,7 +40,6 @@ func _draw() -> void:
 	
 	for context in ordered_contexts:
 		texture = context.render_blit(texture, bounds, outline_mat)
-	print(bounds)
 	draw_texture_rect_region(texture, bounds, Rect2i(Vector2i.ZERO, bounds.size))
 
 
