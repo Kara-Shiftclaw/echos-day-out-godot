@@ -16,6 +16,9 @@
 [ext_resource type="Script" uid="uid://boalyjcanty17" path="res://addons/paper_doll/paper_sprite_2d.gd" id="14_ysrec"]
 [ext_resource type="Script" uid="uid://d75h2cdbjdne" path="res://addons/paper_doll/paper_frame.gd" id="15_qpj3k"]
 [ext_resource type="Texture2D" uid="uid://bl05q7xprnnm5" path="res://assets/gfx/prototype/plume.png" id="16_ysrec"]
+[ext_resource type="Script" uid="uid://dq3mvdaolg4mu" path="res://addons/paper_doll/paper_skeleton_2d.gd" id="17_h1tn4"]
+[ext_resource type="Script" uid="uid://2gndpdotx1ik" path="res://addons/paper_doll/paper_bone_2d.gd" id="18_3g6by"]
+[ext_resource type="Script" uid="uid://beqp4oaggdpym" path="res://addons/paper_doll/paper_bone_frame.gd" id="19_3g6by"]
 
 [sub_resource type="GDScript" id="GDScript_ti1c1"]
 script/source = "extends Node2D
@@ -66,6 +69,12 @@ script = ExtResource("15_qpj3k")
 name = "f3"
 region_rect = Rect2i(0, 16, 32, 15)
 origin = Vector2i(18, 31)
+
+[sub_resource type="Resource" id="Resource_pr52b"]
+script = ExtResource("19_3g6by")
+name = "default"
+region_rect = Rect2i(42, 0, 22, 15)
+origin = Vector2i(56, 14)
 
 [node name="Test" type="Node2D" unique_id=1274421980]
 script = SubResource("GDScript_ti1c1")
@@ -210,6 +219,20 @@ hard_outline_overlay_color = Color(0.3882353, 0.10980392, 0.3137255, 1)
 current_frame_id = 0
 default_frame_id = 0
 metadata/_custom_type_script = "uid://boalyjcanty17"
+
+[node name="PaperSkeleton2D" type="Node2D" parent="." unique_id=596701684]
+position = Vector2(360, 176)
+script = ExtResource("17_h1tn4")
+metadata/_custom_type_script = "uid://dq3mvdaolg4mu"
+
+[node name="Torso" type="Node2D" parent="PaperSkeleton2D" unique_id=1552139979]
+script = ExtResource("18_3g6by")
+frames = Array[ExtResource("15_qpj3k")]([SubResource("Resource_pr52b")])
+root_texture = ExtResource("16_ysrec")
+outline_mapped_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
+current_frame_id = 0
+default_frame_id = 0
+metadata/_custom_type_script = "uid://2gndpdotx1ik"
 
 [connection signal="area_entered" from="BeeTest/TheHoneyZone" to="." method="honey_zone"]
 [connection signal="body_entered" from="BeeTest/TheHoneyZone" to="." method="honey_zone"]

@@ -53,6 +53,13 @@ button_pressed = true
 button_group = SubResource("ButtonGroup_8dqbw")
 text = "Draw Bounds"
 
+[node name="PlaceBones" type="Button" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=1757274624]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_8dqbw")
+text = "Place Bones"
+
 [node name="FrameSelector" type="MenuButton" parent="SubViewportDisplay/OptionsPanel/OptionsHBox" unique_id=782434858]
 layout_mode = 2
 text = "default"
@@ -188,6 +195,7 @@ layout_mode = 2
 [connection signal="mouse_exited" from="SubViewportDisplay" to="." method="on_mouse_exited"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin" to="." method="sync_editing_frame_id"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds" to="." method="sync_editing_frame_id"]
+[connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/PlaceBones" to="." method="sync_editing_frame_id"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/AddFrame" to="." method="on_add_frame_pressed"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/RemoveFrame" to="." method="remove_frame"]
 [connection signal="pressed" from="SubViewportDisplay/OptionsPanel/OptionsHBox/SyncFrames" to="." method="sync_hotkey_buttons"]

@@ -5,6 +5,7 @@ extends EditorDock
 @onready var selection: EditorSelection = EditorInterface.get_selection()
 @onready var set_origin_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin
 @onready var draw_bounds_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds
+@onready var place_bones_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/PlaceBones
 @onready var frame_selector: MenuButton = $SubViewportDisplay/OptionsPanel/OptionsHBox/FrameSelector
 @onready var remove_frame_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/RemoveFrame
 @onready var sync_frames_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SyncFrames
@@ -275,6 +276,7 @@ func sync_editing_frame_id() -> void:
 			frame_selector.text = cur_frame.name
 			frame_display.region_rect = cur_frame.region_rect
 			frame_display.offset = cur_frame.region_rect.position
+			place_bones_button.visible = cur_frame is PaperBoneFrame
 			if set_origin_button.button_pressed:
 				draw_bounds_full_display.hide()
 				draw_bounds_rect.hide()
@@ -290,6 +292,8 @@ func sync_editing_frame_id() -> void:
 			sync_hotkey_buttons()
 		else:
 			draw_bounds_rect.hide()
+			origin_sprite.hide()
+			place_bones_button.hide()
 
 func valid_new_frame_name(new_frame_name: String) -> PackedStringArray:
 	if new_frame_name.is_empty():
