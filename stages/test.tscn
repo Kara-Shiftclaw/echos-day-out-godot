@@ -80,6 +80,11 @@ name = "default"
 region_rect = Rect2i(42, 0, 22, 15)
 origin = Vector2i(56, 14)
 
+[sub_resource type="Resource" id="Resource_5vfud"]
+script = ExtResource("19_3g6by")
+name = "other"
+region_rect = Rect2i(42, 0, 22, 15)
+
 [sub_resource type="Resource" id="Resource_3g6by"]
 script = ExtResource("19_3g6by")
 name = "default"
@@ -254,7 +259,7 @@ metadata/_custom_type_script = "uid://dq3mvdaolg4mu"
 
 [node name="Torso" type="Node2D" parent="PaperSkeleton2D" unique_id=1552139979]
 script = ExtResource("18_3g6by")
-frames = Array[ExtResource("15_qpj3k")]([SubResource("Resource_pr52b")])
+frames = Array[ExtResource("15_qpj3k")]([SubResource("Resource_pr52b"), SubResource("Resource_5vfud")])
 root_texture = ExtResource("16_ysrec")
 outline_mapped_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
 current_frame_id = 0
@@ -265,6 +270,7 @@ metadata/_custom_type_script = "uid://2gndpdotx1ik"
 script = ExtResource("18_3g6by")
 frames = Array[ExtResource("15_qpj3k")]([SubResource("Resource_3g6by")])
 root_texture = ExtResource("16_ysrec")
+outline_mapped_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
 current_frame_id = 0
 default_frame_id = 0
 metadata/_custom_type_script = "uid://2gndpdotx1ik"

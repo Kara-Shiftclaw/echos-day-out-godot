@@ -53,6 +53,7 @@ var hotkeys: Array[FrameHotkey] = [
 ]
 var editing_hotkey: FrameHotkey
 var bone_selectors: Array[BoneSelector] = []
+var selected_joint: NodePath = ""
 
 func _input(event: InputEvent) -> void:
 	if has_mouse and frame_holder != null:
@@ -78,6 +79,8 @@ func _input(event: InputEvent) -> void:
 						update_draw_bounds(cur_frame, Vector2i.ZERO, true)
 					elif set_origin_button.button_pressed:
 						update_origin(cur_frame, mouse_pos_rounded, true)
+					elif !selected_joint.is_empty():
+						update_selected_joint_position(cur_frame, mouse_pos_rounded, true)
 		elif event is InputEventMouseMotion:
 			if dragging:
 				var mm_event := event as InputEventMouseMotion
@@ -89,8 +92,10 @@ func _input(event: InputEvent) -> void:
 				if draw_bounds_button.button_pressed:
 					var draw_offset := mouse_pos_rounded - draw_bounds_origin
 					update_draw_bounds(cur_frame, draw_offset, false)
-				else:
+				elif set_origin_button.button_pressed:
 					update_origin(cur_frame, mouse_pos_rounded, false)
+				elif !selected_joint.is_empty():
+					update_selected_joint_position(cur_frame, mouse_pos_rounded, false)
 		elif event is InputEventKey and frame_holder != null and sync_frames_button.pressed:
 			var key_event := event as InputEventKey
 			var hotkey: FrameHotkey = null
@@ -174,7 +179,12 @@ func on_hotkey_description_clicked(index: int) -> void:
 	editing_hotkey = hotkey
 	hotkey_popup.position = get_window().position as Vector2 + get_global_mouse_position()
 	hotkey_popup.show()
-	
+
+func on_joint_selected(path_from_bone: NodePath) -> void:
+	var bone_frame: PaperBoneFrame = frame_holder.frames[editing_frame_id]
+	selected_joint = path_from_bone
+	origin_sprite.show()
+	origin_sprite.position = bone_frame.bone_positions.get_or_add(selected_joint, Vector2.ZERO)
 
 
 func hotkey_edit_relative_checked() -> void:
@@ -226,6 +236,19 @@ func update_origin(cur_frame: PaperFrame, position: Vector2i, new_action: bool) 
 	undo_redo.add_undo_method(self, "sync_editing_frame_id")
 	undo_redo.add_undo_method(frame_holder, "queue_redraw")
 	undo_redo.add_do_property(cur_frame, "origin", position)
+	undo_redo.add_do_method(self, "sync_editing_frame_id")
+	undo_redo.add_do_method(frame_holder, "queue_redraw")
+	undo_redo.commit_action()
+
+func update_selected_joint_position(cur_frame: PaperFrame, position: Vector2i, new_action: bool) -> void:
+	var bone_frame: PaperBoneFrame = frame_holder.frames[editing_frame_id]
+	var undo_redo := plugin.get_undo_redo()
+	undo_redo.create_action("Update origin for frame \"{0}\"".format([cur_frame.name]),
+		UndoRedo.MERGE_DISABLE if new_action else UndoRedo.MERGE_ENDS)
+	undo_redo.add_undo_method(bone_frame, "set_bone_position", selected_joint, bone_frame.bone_positions.get(selected_joint))
+	undo_redo.add_undo_method(self, "sync_editing_frame_id")
+	undo_redo.add_undo_method(frame_holder, "queue_redraw")
+	undo_redo.add_do_method(bone_frame, "set_bone_position", selected_joint, position)
 	undo_redo.add_do_method(self, "sync_editing_frame_id")
 	undo_redo.add_do_method(frame_holder, "queue_redraw")
 	undo_redo.commit_action()
@@ -306,11 +329,13 @@ func sync_editing_frame_id() -> void:
 				draw_bounds_full_display.hide()
 				draw_bounds_rect.hide()
 				bone_selectors_box.hide()
+				selected_joint = ""
 				origin_sprite.show()
 				origin_sprite.position = cur_frame.origin
 			elif draw_bounds_button.button_pressed:
 				origin_sprite.hide()
 				bone_selectors_box.hide()
+				selected_joint = ""
 				draw_bounds_full_display.show()
 				draw_bounds_rect.show()
 				draw_bounds_rect.position = cur_frame.region_rect.position
@@ -318,7 +343,8 @@ func sync_editing_frame_id() -> void:
 			elif place_bones_button.button_pressed and is_bone_frame:
 				draw_bounds_full_display.hide()
 				draw_bounds_rect.hide()
-				origin_sprite.hide()
+				if selected_joint.is_empty():
+					origin_sprite.hide()
 				bone_selectors_box.show()
 				for child in bone_selectors_list.get_children():
 					if child is BoneSelector:
@@ -328,11 +354,16 @@ func sync_editing_frame_id() -> void:
 				
 				var unused_bones := (frame_holder as PaperBone2D).child_bones.duplicate()
 				var button_group := ButtonGroup.new()
-				for joint_path in (cur_frame as PaperBoneFrame).bone_positions.keys():
+				var bone_frame: PaperBoneFrame = cur_frame
+				for joint_path in bone_frame.bone_positions.keys():
 					var joint_bone: PaperBone2D = frame_holder.get_node(joint_path)
 					var selector := BoneSelector.instantiate(frame_holder, cur_frame, joint_bone, button_group)
 					bone_selectors_list.add_child(selector)
+					if selector.joint_path == selected_joint:
+						selector.auto_enable()
+						origin_sprite.position = bone_frame.bone_positions.get(selected_joint)
 					bone_selectors.append(selector)
+					selector.bone_selected.connect(on_joint_selected)
 					unused_bones.erase(joint_bone)
 				for unused_bone in unused_bones:
 					bone_selectors_add_new.get_popup().add_item(unused_bone.name)

@@ -22,3 +22,6 @@ layout_mode = 2
 [node name="Delete" type="Button" parent="." unique_id=912741443]
 layout_mode = 2
 icon = ExtResource("1_6gcuc")
+
+[connection signal="pressed" from="Enabled" to="." method="on_enabled_pressed"]
+[connection signal="pressed" from="Delete" to="." method="on_delete_pressed"]
