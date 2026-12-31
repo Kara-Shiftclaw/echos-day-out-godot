@@ -1,20 +1,25 @@
 @tool
 extends EditorDock
 
+const BoneSelector := preload("res://addons/paper_doll/editor/bone_selector.gd")
+
 @onready var frame_display: Sprite2D = $SubViewportDisplay/FrameDisplay
 @onready var selection: EditorSelection = EditorInterface.get_selection()
-@onready var set_origin_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SetOrigin
-@onready var draw_bounds_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/DrawBounds
-@onready var place_bones_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/PlaceBones
-@onready var frame_selector: MenuButton = $SubViewportDisplay/OptionsPanel/OptionsHBox/FrameSelector
-@onready var remove_frame_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/RemoveFrame
-@onready var sync_frames_button: Button = $SubViewportDisplay/OptionsPanel/OptionsHBox/SyncFrames
+@onready var set_origin_button: Button = $SubViewportDisplay/UiVBox/OptionsHBox/SetOrigin
+@onready var draw_bounds_button: Button = $SubViewportDisplay/UiVBox/OptionsHBox/DrawBounds
+@onready var place_bones_button: Button = $SubViewportDisplay/UiVBox/OptionsHBox/PlaceBones
+@onready var frame_selector: MenuButton = $SubViewportDisplay/UiVBox/OptionsHBox/FrameSelector
+@onready var remove_frame_button: Button = $SubViewportDisplay/UiVBox/OptionsHBox/RemoveFrame
+@onready var sync_frames_button: Button = $SubViewportDisplay/UiVBox/OptionsHBox/SyncFrames
 @onready var hotkey_buttons: Array[Button] = [
 	$SubViewportDisplay/FrameHotkeys/Hotkey1,
 	$SubViewportDisplay/FrameHotkeys/Hotkey2,
 	$SubViewportDisplay/FrameHotkeys/Hotkey3,
 	$SubViewportDisplay/FrameHotkeys/Hotkey4,
 ]
+@onready var bone_selectors_box: ScrollContainer = $SubViewportDisplay/UiVBox/BoneSelectors
+@onready var bone_selectors_list: VBoxContainer = $SubViewportDisplay/UiVBox/BoneSelectors/VBoxContainer
+@onready var bone_selectors_add_new: MenuButton = $SubViewportDisplay/UiVBox/BoneSelectors/VBoxContainer/AddNew
 
 @onready var draw_bounds_full_display: Sprite2D = $SubViewportDisplay/FrameDisplay/DrawBoundsFullDisplay
 @onready var draw_bounds_rect: ReferenceRect = $SubViewportDisplay/FrameDisplay/DrawBoundsRect
@@ -47,6 +52,7 @@ var hotkeys: Array[FrameHotkey] = [
 	FrameHotkey.new(true, 2),
 ]
 var editing_hotkey: FrameHotkey
+var bone_selectors: Array[BoneSelector] = []
 
 func _input(event: InputEvent) -> void:
 	if has_mouse and frame_holder != null:
@@ -110,6 +116,7 @@ func _ready() -> void:
 		if sync_frames_button.button_pressed and frame_holder != null:
 			frame_holder.current_frame_id = id
 	)
+	bone_selectors_add_new.get_popup().id_pressed.connect(add_bone_position)
 	on_selection_changed()
 
 func on_selection_changed() -> void:
@@ -167,6 +174,7 @@ func on_hotkey_description_clicked(index: int) -> void:
 	editing_hotkey = hotkey
 	hotkey_popup.position = get_window().position as Vector2 + get_global_mouse_position()
 	hotkey_popup.show()
+	
 
 
 func hotkey_edit_relative_checked() -> void:
@@ -225,7 +233,6 @@ func update_origin(cur_frame: PaperFrame, position: Vector2i, new_action: bool) 
 func add_new_frame() -> void:
 	var frame_name := add_frame_name.text
 	var frame := PaperFrame.new(frame_name)
-	var frame_selector_popup := frame_selector.get_popup()
 	var projected_id := frame_holder.frames.size()
 	var undo_redo := plugin.get_undo_redo()
 	undo_redo.create_action("Add new frame \"{0}\"".format([frame_name]))
@@ -248,12 +255,26 @@ func remove_frame() -> void:
 	undo_redo.add_do_method(self, "sync_frame_holder")
 	undo_redo.commit_action()
 
+func add_bone_position(add_index: int) -> void:
+	var bone_name := bone_selectors_add_new.get_popup().get_item_text(add_index)
+	var frame: PaperBoneFrame = frame_holder.frames[editing_frame_id]
+	var added_bone := frame_holder.get_node_or_null(bone_name)
+	if added_bone != null:
+		var undo_redo := plugin.get_undo_redo()
+		var path := frame_holder.get_path_to(added_bone)
+		undo_redo.create_action("Add bone \"{0}\" to frame \"{1}\"".format([bone_name, frame.name]))
+		undo_redo.add_undo_method(frame, "erase_bone_position", path)
+		undo_redo.add_undo_method(self, "sync_editing_frame_id")
+		undo_redo.add_do_method(frame, "set_bone_position", path, Vector2i.ZERO)
+		undo_redo.add_do_method(self, "sync_editing_frame_id")
+		undo_redo.commit_action()
+
 
 func sync_frame_holder() -> void:
 	var valid_frame_holder := frame_holder != null
 	if is_node_ready():
 		var frame_selector_popup := frame_selector.get_popup()
-		frame_selector_popup.clear()
+		frame_selector_popup.clear(true)
 		if valid_frame_holder:
 			frame_display.texture = frame_holder.root_texture
 			for frame in frame_holder.frames:
@@ -273,27 +294,56 @@ func sync_editing_frame_id() -> void:
 	if is_node_ready():
 		if valid_editing_frame_id:
 			var cur_frame := frame_holder.frames[editing_frame_id]
+			var is_bone_frame := cur_frame is PaperBoneFrame
 			frame_selector.text = cur_frame.name
 			frame_display.region_rect = cur_frame.region_rect
 			frame_display.offset = cur_frame.region_rect.position
-			place_bones_button.visible = cur_frame is PaperBoneFrame
+			place_bones_button.visible = is_bone_frame
+			if !is_bone_frame and place_bones_button.button_pressed:
+				draw_bounds_button.button_pressed = true
+			
 			if set_origin_button.button_pressed:
 				draw_bounds_full_display.hide()
 				draw_bounds_rect.hide()
+				bone_selectors_box.hide()
 				origin_sprite.show()
 				origin_sprite.position = cur_frame.origin
 			elif draw_bounds_button.button_pressed:
 				origin_sprite.hide()
+				bone_selectors_box.hide()
 				draw_bounds_full_display.show()
 				draw_bounds_rect.show()
 				draw_bounds_rect.position = cur_frame.region_rect.position
 				draw_bounds_rect.size = cur_frame.region_rect.size
+			elif place_bones_button.button_pressed and is_bone_frame:
+				draw_bounds_full_display.hide()
+				draw_bounds_rect.hide()
+				origin_sprite.hide()
+				bone_selectors_box.show()
+				for child in bone_selectors_list.get_children():
+					if child is BoneSelector:
+						child.queue_free()
+				bone_selectors.clear()
+				bone_selectors_add_new.get_popup().clear(true)
+				
+				var unused_bones := (frame_holder as PaperBone2D).child_bones.duplicate()
+				var button_group := ButtonGroup.new()
+				for joint_path in (cur_frame as PaperBoneFrame).bone_positions.keys():
+					var joint_bone: PaperBone2D = frame_holder.get_node(joint_path)
+					var selector := BoneSelector.instantiate(frame_holder, cur_frame, joint_bone, button_group)
+					bone_selectors_list.add_child(selector)
+					bone_selectors.append(selector)
+					unused_bones.erase(joint_bone)
+				for unused_bone in unused_bones:
+					bone_selectors_add_new.get_popup().add_item(unused_bone.name)
+				
 			remove_frame_button.visible = editing_frame_id != frame_holder.default_frame_id
 			sync_hotkey_buttons()
 		else:
 			draw_bounds_rect.hide()
 			origin_sprite.hide()
 			place_bones_button.hide()
+			bone_selectors_box.hide()
 
 func valid_new_frame_name(new_frame_name: String) -> PackedStringArray:
 	if new_frame_name.is_empty():

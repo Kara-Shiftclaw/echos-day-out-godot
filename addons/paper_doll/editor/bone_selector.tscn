@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cm3nacbj0d782"]
+
+[ext_resource type="Texture2D" uid="uid://iq6i2gc5fa40" path="res://addons/paper_doll/icons/Remove.svg" id="1_6gcuc"]
+[ext_resource type="Script" uid="uid://dvxgr3hktk2wa" path="res://addons/paper_doll/editor/bone_selector.gd" id="1_vtcpv"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_xl52f"]
+
+[node name="BoneSelector" type="HBoxContainer" unique_id=1508767196 groups=["BoneSelectorGroup"]]
+offset_right = 44.0
+offset_bottom = 24.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1_vtcpv")
+
+[node name="Enabled" type="CheckBox" parent="." unique_id=1385205679]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_xl52f")
+
+[node name="BoneName" type="Label" parent="." unique_id=1393198723]
+layout_mode = 2
+
+[node name="Delete" type="Button" parent="." unique_id=912741443]
+layout_mode = 2
+icon = ExtResource("1_6gcuc")

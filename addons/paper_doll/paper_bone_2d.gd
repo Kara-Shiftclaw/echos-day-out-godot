@@ -6,6 +6,9 @@ extends PaperFrameHolder
 
 var child_bones: Array[PaperBone2D] = []
 
+
+signal child_bones_updated(new_child_bones: Array[PaperBone2D])
+
 func _ready():
 	for child in get_children():
 		if child is PaperBone2D:
@@ -14,10 +17,12 @@ func _ready():
 	child_entered_tree.connect(func(child):
 		if child is PaperBone2D:
 			child_bones.append(child)
+			child_bones_updated.emit(child_bones)
 	)
 	child_exiting_tree.connect(func(child):
 		if child is PaperBone2D:
 			child_bones.erase(child)
+			child_bones_updated.emit(child_bones)
 	)
 	super()
 
@@ -38,8 +43,10 @@ func add_to_render_context_table(bone_total_offset: Vector2i, bone_table: Dictio
 	var total_bone_z := bone_z_index + parent_bone_z
 	var frame := current_frame() as PaperBoneFrame
 	bone_table.get_or_add(total_bone_z, []).append(RenderContext.new(bone_total_offset, frame, self))
-	for child_bone in child_bones:
-		var child_bone_total_offset: Vector2i = bone_total_offset + frame.bone_positions.get(child_bone.name, Vector2i.ZERO)
+	var drawing_child_bone_paths := frame.bone_positions.keys()
+	for child_bone_path in drawing_child_bone_paths:
+		var child_bone := get_node(child_bone_path)
+		var child_bone_total_offset: Vector2i = bone_total_offset + frame.bone_positions[child_bone_path]
 		child_bone.add_to_render_context_table(child_bone_total_offset, bone_table, total_bone_z)
 
 func frame_to_bone_frame(paper_frame: PaperFrame) -> PaperBoneFrame:
@@ -85,6 +92,7 @@ class RenderContext:
 		
 		var dst := DrawableTexture2D.new()
 		dst.setup(dst.get_width(), dst.get_height(), DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT)
+		dst.blit_rect(Rect2i(Vector2i.ZERO, dst.get_size()), prev)
 		dst.blit_rect_multi(
 			get_render_bounds(final_rect),
 			[bone.root_texture, prev],

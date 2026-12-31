@@ -33,6 +33,7 @@ func _draw() -> void:
 		bounds.expand(context_bounds.end)
 	if bounds.size.x <= 0 or bounds.size.y <= 0:
 		return
+	texture = DrawableTexture2D.new()
 	texture.setup(bounds.size.x, bounds.size.y, DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT)
 	
 	var outline_mat := ShaderMaterial.new()
