@@ -46,7 +46,7 @@ func add_to_render_context_table(bone_total_offset: Vector2i, bone_table: Dictio
 	var drawing_child_bone_paths := frame.bone_positions.keys()
 	for child_bone_path in drawing_child_bone_paths:
 		var child_bone := get_node(child_bone_path)
-		var child_bone_total_offset: Vector2i = bone_total_offset + frame.bone_positions[child_bone_path]
+		var child_bone_total_offset: Vector2i = bone_total_offset + frame.bone_positions[child_bone_path] - frame.origin
 		child_bone.add_to_render_context_table(child_bone_total_offset, bone_table, total_bone_z)
 
 func frame_to_bone_frame(paper_frame: PaperFrame) -> PaperBoneFrame:
@@ -83,9 +83,11 @@ class RenderContext:
 		return Rect2i(get_draw_ul() - final_rect.position, frame.region_rect.size)
 	
 	func render_blit(prev: DrawableTexture2D, final_rect: Rect2i, outline_mat: ShaderMaterial) -> DrawableTexture2D:
+		var render_bounds := get_render_bounds(final_rect)
 		outline_mat.set_shader_parameter("hard_outline_color", bone.hard_outline_color)
 		outline_mat.set_shader_parameter("soft_outline_color", bone.soft_outline_color)
 		outline_mat.set_shader_parameter("region_ul", frame.region_rect.position)
+		outline_mat.set_shader_parameter("draw_ul", render_bounds.position)
 		outline_mat.set_shader_parameter("img_size", bone.root_texture.get_size())
 		outline_mat.set_shader_parameter("outline_mapped_color", bone.outline_mapped_color)
 		outline_mat.set_shader_parameter("hard_outline_overlay_color", bone.hard_outline_overlay_color)
@@ -94,7 +96,7 @@ class RenderContext:
 		dst.setup(dst.get_width(), dst.get_height(), DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT)
 		dst.blit_rect(Rect2i(Vector2i.ZERO, dst.get_size()), prev)
 		dst.blit_rect_multi(
-			get_render_bounds(final_rect),
+			render_bounds,
 			[bone.root_texture, prev],
 			[],
 			Color.WHITE,

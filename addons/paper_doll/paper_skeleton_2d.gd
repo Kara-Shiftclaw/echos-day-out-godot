@@ -29,8 +29,9 @@ func _draw() -> void:
 	var bounds := ordered_contexts[0].get_draw_bounds()
 	for context in ordered_contexts:
 		var context_bounds := context.get_draw_bounds()
-		bounds.expand(context_bounds.position)
-		bounds.expand(context_bounds.end)
+		bounds = bounds.expand(context_bounds.position)
+		bounds = bounds.expand(context_bounds.end)
+	print(bounds)
 	if bounds.size.x <= 0 or bounds.size.y <= 0:
 		return
 	texture = DrawableTexture2D.new()
@@ -41,6 +42,7 @@ func _draw() -> void:
 	
 	for context in ordered_contexts:
 		texture = context.render_blit(texture, bounds, outline_mat)
+	#draw_rect(bounds, Color.WHITE, false)
 	draw_texture_rect_region(texture, bounds, Rect2i(Vector2i.ZERO, bounds.size))
 
 

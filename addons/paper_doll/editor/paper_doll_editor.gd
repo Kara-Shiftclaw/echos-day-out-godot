@@ -288,7 +288,7 @@ func add_bone_position(add_index: int) -> void:
 		undo_redo.create_action("Add bone \"{0}\" to frame \"{1}\"".format([bone_name, frame.name]))
 		undo_redo.add_undo_method(frame, "erase_bone_position", path)
 		undo_redo.add_undo_method(self, "sync_editing_frame_id")
-		undo_redo.add_do_method(frame, "set_bone_position", path, Vector2i.ZERO)
+		undo_redo.add_do_method(frame, "set_bone_position", path, frame.origin)
 		undo_redo.add_do_method(self, "sync_editing_frame_id")
 		undo_redo.commit_action()
 
